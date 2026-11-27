@@ -1,0 +1,175 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+import 'dart:ui' as ui;
+
+import 'package:aus_citizenship_test/app.dart';
+import 'package:aus_citizenship_test/core/store/app_store.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Store screenshots. Run with: flutter test --tags screenshots
+/// Raw 3x captures land in /tmp/storeshots for tools/build_frames.py.
+Future<void> _loadFonts() async {
+  final inter = await File('test/fonts/InterVariable.ttf').readAsBytes();
+  await (FontLoader('Roboto')..addFont(Future.value(ByteData.sublistView(inter)))).load();
+  final fr = await File('assets/fonts/Fraunces.ttf').readAsBytes();
+  await (FontLoader('Fraunces')..addFont(Future.value(ByteData.sublistView(fr)))).load();
+  final al = FontLoader('Almarai');
+  for (final f in ['Regular', 'Bold', 'ExtraBold']) {
+    final b = await File('assets/fonts/Almarai-$f.ttf').readAsBytes();
+    al.addFont(Future.value(ByteData.sublistView(b)));
+  }
+  await al.load();
+  final icons = await File('test/fonts/MaterialIcons-Regular.otf').readAsBytes();
+  await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons)))).load();
+}
+
+final DateTime _now = DateTime(2026, 11, 26, 9);
+
+String _seed(String lang) {
+  final qs = jsonDecode(File('assets/data/questions.json').readAsStringSync()) as List;
+  final cards = <String, List<int>>{};
+  for (var i = 0; i < qs.length; i++) {
+    final id = (qs[i] as Map)['id'] as String;
+    if (i % 5 < 2) {
+      cards[id] = [4, 3, 0, 0];
+    } else if (i % 5 == 2) {
+      cards[id] = [2, 1, 1, _now.millisecondsSinceEpoch];
+    } else if (i % 7 == 0) {
+      cards[id] = [1, 0, 1, _now.millisecondsSinceEpoch];
+    }
+  }
+  final days = [
+    for (var i = 0; i < 6; i++) _now.subtract(Duration(days: i)).toIso8601String().substring(0, 10),
+  ];
+  return jsonEncode({
+    'onboarded': true,
+    'theme': 'light',
+    'lang': lang,
+    'scale': 1.0,
+    'autoRead': false,
+    'testDate': DateTime(2026, 12, 18).toIso8601String(),
+    'cards': cards,
+    'mocks': [
+      {'d': _now.subtract(const Duration(days: 4)).toIso8601String(), 'c': 14, 't': 20, 'vc': 5, 'vt': 5, 'p': false},
+      {'d': _now.subtract(const Duration(days: 2)).toIso8601String(), 'c': 16, 't': 20, 'vc': 4, 'vt': 5, 'p': false},
+      {'d': _now.subtract(const Duration(days: 1)).toIso8601String(), 'c': 18, 't': 20, 'vc': 5, 'vt': 5, 'p': true},
+    ],
+    'gate': [false, true, true],
+    'days': days,
+  });
+}
+
+Future<void> _pump(WidgetTester tester, String lang) async {
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3.0;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({'app_state_v1': _seed(lang)});
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        randomProvider.overrideWithValue(Random(42)),
+        clockProvider.overrideWithValue(() => _now),
+      ],
+      child: const App(),
+    ),
+  );
+  await tester.pump();
+  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2500)));
+  await tester.pump(const Duration(milliseconds: 800));
+  await _settle(tester);
+}
+
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 120));
+  }
+}
+
+Future<void> _save(WidgetTester tester, String name) async {
+  final dir = Directory('/tmp/storeshots')..createSync(recursive: true);
+  RenderObject ro = tester.element(find.byType(RepaintBoundary).first).renderObject!;
+  while (!ro.isRepaintBoundary) {
+    ro = ro.parent!;
+  }
+  final layer = ro.debugLayer! as OffsetLayer;
+  final f = layer.toImage(ro.paintBounds, pixelRatio: 3.0);
+  await tester.runAsync(() async {
+    final img = await f;
+    final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+    await File('${dir.path}/$name.png').writeAsBytes(bytes!.buffer.asUint8List());
+    img.dispose();
+  });
+}
+
+void _go(WidgetTester tester, String path) {
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go(path);
+}
+
+Future<void> _tapText(WidgetTester tester, String text) async {
+  final f = find.text(text);
+  if (f.evaluate().isNotEmpty) {
+    await tester.tap(f.first);
+    await _settle(tester);
+  }
+}
+
+Future<void> _shoot(WidgetTester tester, String lang) async {
+  final ar = lang == 'ar';
+  final sfx = ar ? '_ar' : '';
+  _go(tester, '/home');
+  await _settle(tester);
+  await _save(tester, 'home$sfx');
+
+  _go(tester, '/topic/freedoms');
+  await _settle(tester);
+  await _save(tester, 'learn$sfx');
+
+  _go(tester, '/gate');
+  await _settle(tester);
+  await _tapText(tester, 'A');
+  await _tapText(tester, ar ? 'تحقق' : 'Check');
+  await _save(tester, 'gate$sfx');
+
+  _go(tester, '/exam');
+  await _settle(tester);
+  await _tapText(tester, ar ? 'ابدأ' : 'Begin');
+  await _tapText(tester, 'B');
+  await _save(tester, 'exam$sfx');
+
+  _go(tester, '/progress');
+  await _settle(tester);
+  await _save(tester, 'progress$sfx');
+
+  _go(tester, '/words');
+  await _settle(tester);
+  await _save(tester, 'words$sfx');
+
+  _go(tester, '/testday');
+  await _settle(tester);
+  await _save(tester, 'testday$sfx');
+
+  _go(tester, '/practice');
+  await _settle(tester);
+  await _save(tester, 'practice$sfx');
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(_loadFonts);
+
+  for (final lang in ['en', 'ar']) {
+    testWidgets('store screenshots $lang', tags: ['screenshots'], (tester) async {
+      await _pump(tester, lang);
+      await _shoot(tester, lang);
+    });
+  }
+}

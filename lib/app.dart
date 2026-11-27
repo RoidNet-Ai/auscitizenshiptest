@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,9 +66,8 @@ class App extends ConsumerWidget {
       darkTheme: AppTheme.build(Brightness.dark, arabic: s.isArabic),
       locale: Locale(s.langCode),
       supportedLocales: const [Locale('en'), Locale('ar')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+      localizationsDelegates: [
+        ...GlobalMaterialLocalizations.delegates,
       ],
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
