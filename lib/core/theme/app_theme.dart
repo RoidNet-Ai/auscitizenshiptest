@@ -74,6 +74,9 @@ class AppTheme {
     final head = switch (lang) { 'ar' => 'Almarai', 'zh' || 'hi' => null, _ => display };
     TextStyle h(TextStyle? s, double size, FontWeight w) => (s ?? const TextStyle())
         .copyWith(fontFamily: head, fontSize: size, fontWeight: w, height: 1.15);
+    TextStyle body(TextStyle? s, double size, FontWeight w) =>
+        (s ?? const TextStyle()).copyWith(fontSize: size, fontWeight: w, height: 1.4);
+    final label = body(text.labelLarge, 17, FontWeight.w700);
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
@@ -81,10 +84,18 @@ class AppTheme {
       fontFamily: family,
       fontFamilyFallback: fontFallback,
       textTheme: text.copyWith(
-        headlineLarge: h(text.headlineLarge, 32, FontWeight.w700),
-        headlineMedium: h(text.headlineMedium, 26, FontWeight.w700),
-        headlineSmall: h(text.headlineSmall, 22, FontWeight.w700),
-        titleLarge: h(text.titleLarge, 20, FontWeight.w700),
+        headlineLarge: h(text.headlineLarge, 34, FontWeight.w700),
+        headlineMedium: h(text.headlineMedium, 28, FontWeight.w700),
+        headlineSmall: h(text.headlineSmall, 24, FontWeight.w700),
+        titleLarge: h(text.titleLarge, 22, FontWeight.w700),
+        titleMedium: body(text.titleMedium, 19, FontWeight.w700),
+        titleSmall: body(text.titleSmall, 17, FontWeight.w700),
+        bodyLarge: body(text.bodyLarge, 19, FontWeight.w400),
+        bodyMedium: body(text.bodyMedium, 17, FontWeight.w400),
+        bodySmall: body(text.bodySmall, 15, FontWeight.w400),
+        labelLarge: label,
+        labelMedium: body(text.labelMedium, 15, FontWeight.w600),
+        labelSmall: body(text.labelSmall, 13, FontWeight.w600),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -99,7 +110,7 @@ class AppTheme {
         centerTitle: false,
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
-        titleTextStyle: h(text.titleLarge, 20, FontWeight.w700)
+        titleTextStyle: h(text.titleLarge, 22, FontWeight.w700)
             .copyWith(color: scheme.onSurface),
       ),
       navigationBarTheme: NavigationBarThemeData(
@@ -109,7 +120,7 @@ class AppTheme {
           TextStyle(
             fontFamily: family,
             fontFamilyFallback: fontFallback,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
             color: scheme.onSurface,
           ),
@@ -119,12 +130,7 @@ class AppTheme {
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: TextStyle(
-            fontFamily: family,
-            fontFamilyFallback: fontFallback,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
+          textStyle: label,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -132,12 +138,7 @@ class AppTheme {
           minimumSize: const Size.fromHeight(52),
           side: BorderSide(color: scheme.outline),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: TextStyle(
-            fontFamily: family,
-            fontFamilyFallback: fontFallback,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
+          textStyle: label,
         ),
       ),
       snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),

@@ -33,7 +33,7 @@ TEXT = {
         ('TRACK PROGRESS', 'Watch your\nreadiness grow'),
         ('TEST DAY', 'Know what happens,\nstep by step'),
         ('FOLLOW THE BOOK', 'Four parts,\none clear path'),
-        ('YOUR WAY', 'Five languages,\nlight or dark'),
+        ('YOUR WAY', 'English or Arabic,\nlight or dark'),
     ],
     'ar': [
         ('طريقك إلى الجنسية', 'اعرف مستواك\nبدقة'),
@@ -46,7 +46,7 @@ TEXT = {
         ('تابع تقدّمك', 'شاهد جاهزيتك\nتزداد'),
         ('يوم الاختبار', 'اعرف ما سيحدث\nخطوة بخطوة'),
         ('اتبع الكتاب', 'أربعة أجزاء\nومسار واضح'),
-        ('على طريقتك', 'خمس لغات\nفاتح أو داكن'),
+        ('على طريقتك', 'عربي أو إنجليزي\nفاتح أو داكن'),
     ],
     'zh': [
         ('你的入籍之路', '清楚知道\n自己的水平'),
@@ -179,7 +179,11 @@ def feature(lang):
     return im
 
 
+# Listings claim English and Arabic only for now; other languages stay in the app.
+LISTED = ('en', 'ar')
 for lang, rows in TEXT.items():
+    if lang not in LISTED:
+        continue
     assert len(rows) == len(NAMES), lang
     for size, sub in [((1080, 1920), 'play'), ((1290, 2796), 'apple')]:
         out = f'store/screenshots/{sub}/{lang}'

@@ -4,8 +4,8 @@ from pathlib import Path
 
 S = Path('store')
 F = Path('fastlane/metadata')
-PLAY = {'en-US': 'en', 'en-AU': 'en', 'ar': 'ar', 'zh-CN': 'zh', 'vi': 'vi', 'hi-IN': 'hi'}
-IOS = {'en-US': 'en', 'en-AU': 'en', 'ar-SA': 'ar', 'zh-Hans': 'zh', 'vi': 'vi', 'hi': 'hi'}
+PLAY = {'en-US': 'en', 'en-AU': 'en', 'ar': 'ar'}
+IOS = {'en-US': 'en', 'en-AU': 'en', 'ar-SA': 'ar'}
 
 
 def cp(src, dst):

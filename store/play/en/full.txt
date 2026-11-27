@@ -26,10 +26,10 @@ PRACTISE YOUR WAY
 - Smart spaced-repetition review for what you forget
 - Weak-area drills, quick 10 and topic quizzes
 - Read-aloud in an Australian voice, like the real test
-- Glossary of hard words in plain English, with Arabic, Chinese, Vietnamese and Hindi help
+- Glossary of hard words in plain English, with Arabic help
 - Test-day guide and the citizenship pledge
 - Progress, study streak and a countdown to your test date
-- App interface in English, Arabic, Chinese, Vietnamese and Hindi, light and dark mode
+- English and Arabic app interface, light and dark mode
 
 Questions are written for this app from the official study book and stay in English, like the real test.
 
