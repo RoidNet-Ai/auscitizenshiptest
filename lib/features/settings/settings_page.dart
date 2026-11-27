@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/ads_service.dart';
+import '../../core/services/app_update_service.dart';
 import '../../core/services/pro_gate.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/services/reminder_service.dart';
@@ -250,6 +251,12 @@ class SettingsPage extends ConsumerWidget {
               leading: const Icon(Icons.info_outline),
               title: Text(l('about_title')),
               onTap: () => context.push('/about'),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.system_update_alt),
+              title: Text(l('check_update')),
+              onTap: () => AppUpdateService.check(context, manual: true),
             ),
             const Divider(),
             ListTile(

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../core/services/telemetry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -69,6 +70,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
     }
     final v = QuizEngine.grade(items, _answers);
     n.recordMock(v, [for (final i in items) i.question.id]);
+    Telemetry.event('mock_completed', {'correct': v.correct, 'passed': v.passed ? 1 : 0, 'values_ok': v.valuesOk ? 1 : 0});
     setState(() => _verdict = v);
     if (v.passed && !ref.read(appProvider).reviewAsked) {
       n.markReviewAsked();

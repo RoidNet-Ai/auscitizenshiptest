@@ -119,6 +119,11 @@ jobs:
           flutter pub get
 
       # --- Build Bundle (AAB) ---
+      - name: Fetch google-services.json (not committed)
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: bash .github/scripts/fetch_google_services.sh
+
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
         run: flutter build appbundle --release --no-pub

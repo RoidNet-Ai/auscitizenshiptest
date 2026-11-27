@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/services/app_update_service.dart';
 import 'core/l10n/strings.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
@@ -119,6 +120,7 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     // Consent first, then ads. No-op without ad ids or for Pro users.
     Future.microtask(() => ref.read(adsGateProvider.notifier).start());
+    WidgetsBinding.instance.addPostFrameCallback((_) => AppUpdateService.check(context));
   }
 
   @override

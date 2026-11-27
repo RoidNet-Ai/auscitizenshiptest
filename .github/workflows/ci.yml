@@ -10,6 +10,7 @@ on:
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'android/**'
+      - '.github/scripts/**'
       - '.github/workflows/ci.yml'
   workflow_dispatch:
 
@@ -33,6 +34,11 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test --exclude-tags screenshots
+      - name: Fetch google-services.json (not committed)
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          if [ -n "$FIREBASE_SA_JSON" ]; then bash .github/scripts/fetch_google_services.sh; else echo "No Firebase secret, building without it"; fi
       - run: flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:

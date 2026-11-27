@@ -18,7 +18,7 @@ class L {
   static L forCode(String code) => _byCode[code] ?? en;
 
   String call(String key, [Map<String, Object> args = const {}]) {
-    var s = _m[key] ?? key;
+    var s = _m[key] ?? enStrings[key] ?? key;
     args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
     return s;
   }
@@ -52,6 +52,12 @@ const Map<String, String> enStrings = {
   'nav_progress': 'Progress',
   'nav_settings': 'Settings',
   'press_back': 'Press back again to exit',
+  'update_title': 'Update available',
+  'update_msg': 'Version {v} is ready with improvements. Update now to keep studying with the latest questions.',
+  'update_now': 'Update',
+  'update_later': 'Later',
+  'up_to_date': 'You have the latest version',
+  'check_update': 'Check for updates',
   'journey_title': 'Your path to citizenship',
   'days_to_test': '{n} days to your test',
   'test_today': 'Your test is today',
@@ -251,6 +257,12 @@ const Map<String, String> arStrings = {
   'nav_progress': 'تقدّمي',
   'nav_settings': 'الإعدادات',
   'press_back': 'اضغط رجوع مرة أخرى للخروج',
+  'update_title': 'تحديث جديد متاح',
+  'update_msg': 'الإصدار {v} جاهز بتحسينات جديدة. حدّث الآن لتواصل المذاكرة بأحدث الأسئلة.',
+  'update_now': 'تحديث',
+  'update_later': 'لاحقًا',
+  'up_to_date': 'لديك أحدث إصدار',
+  'check_update': 'التحقق من التحديثات',
   'journey_title': 'طريقك إلى الجنسية',
   'days_to_test': 'باقٍ {n} يوم على اختبارك',
   'test_today': 'اختبارك اليوم',

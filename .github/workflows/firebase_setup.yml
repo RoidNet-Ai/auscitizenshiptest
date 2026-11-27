@@ -1,0 +1,49 @@
+name: Firebase setup (register apps)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firebase:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_PROJECT: roidnet-ai
+      ANDROID_PACKAGE: com.roidnet.auscitizenshiptest
+      IOS_BUNDLE: com.roidnet.auscitizenshiptest
+      DISPLAY_NAME: Australian Citizenship Test
+    steps:
+      - name: Register Android and iOS apps in the shared Firebase project
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          set -euo pipefail
+          [ -n "$SA_JSON" ] || { echo "FIREBASE_SA_JSON is not available"; exit 1; }
+          KEY="$RUNNER_TEMP/sa.json"; umask 077; printf '%s' "$SA_JSON" > "$KEY"
+          trap 'rm -f "$KEY"' EXIT
+          gcloud auth activate-service-account --key-file="$KEY" >/dev/null 2>&1
+          TOKEN=$(gcloud auth print-access-token); echo "::add-mask::$TOKEN"
+          API=https://firebase.googleapis.com/v1beta1/projects/$FIREBASE_PROJECT
+          register() { # kind idfield id
+            local kind=$1 field=$2 id=$3 app
+            app=$(curl -fsS -H "Authorization: Bearer $TOKEN" "$API/${kind}Apps" | jq -r --arg f "$field" --arg p "$id" '[.apps[]? | select(.[$f]==$p) | .appId][0] // empty')
+            if [ -z "$app" ]; then
+              echo "$kind app not registered, creating"
+              op=$(curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+                -d "{\"$field\":\"$id\",\"displayName\":\"$DISPLAY_NAME\"}" "$API/${kind}Apps" | jq -r .name)
+              for i in $(seq 1 20); do
+                r=$(curl -fsS -H "Authorization: Bearer $TOKEN" "https://firebase.googleapis.com/v1beta1/$op")
+                [ "$(jq -r '.done // false' <<<"$r")" = true ] && break; sleep 3
+              done
+              app=$(jq -r '.response.appId // empty' <<<"$r")
+            else
+              echo "$kind app already registered"
+            fi
+            [ -n "$app" ] || { echo "$kind: no appId"; exit 1; }
+            echo "$kind appId: $app"
+            curl -fsS -H "Authorization: Bearer $TOKEN" "$API/${kind}Apps/$app/config" | jq -r '.configFilename'
+          }
+          register android packageName "$ANDROID_PACKAGE"
+          register ios bundleId "$IOS_BUNDLE"
