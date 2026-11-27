@@ -1,0 +1,200 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../core/config/app_config.dart';
+import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
+import '../../core/widgets/common.dart';
+
+final _versionProvider = FutureProvider<String>(
+  (ref) async => (await PackageInfo.fromPlatform()).version,
+);
+
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L.of(context);
+    final s = ref.watch(appProvider);
+    final n = ref.read(appProvider.notifier);
+    final cs = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+    final version = ref.watch(_versionProvider).value ?? '';
+
+    Widget section(List<Widget> children) => Card(
+      child: Column(children: children),
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l('settings'))),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          section([
+            ListTile(
+              leading: const Icon(Icons.language),
+              title: Text(l('language')),
+              trailing: SegmentedButton<String>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(value: 'en', label: Text('EN')),
+                  ButtonSegment(value: 'ar', label: Text('عربي')),
+                ],
+                selected: {s.langCode},
+                onSelectionChanged: (v) => n.setLang(v.first),
+              ),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.star_rate_rounded),
+              title: Text(l('rate_app')),
+              onTap: () async {
+                final r = InAppReview.instance;
+                if (await r.isAvailable()) {
+                  await r.requestReview();
+                } else {
+                  await openUrl(AppConfig.playStoreUrl);
+                }
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.mail_outline),
+              title: Text(l('contact')),
+              onTap: () => openUrl('mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(AppConfig.appNameEn)}'),
+            ),
+            const Divider(),
+            Builder(
+              builder: (ctx) => ListTile(
+                leading: const Icon(Icons.ios_share),
+                title: Text(l('share_app')),
+                onTap: () async {
+                  final box = ctx.findRenderObject() as RenderBox?;
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      text: l('share_text', {'url': AppConfig.playStoreUrl}),
+                      sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+                    ),
+                  );
+                },
+              ),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.apps),
+              title: Text(l('more_apps')),
+              onTap: () => openUrl(AppConfig.ourAppsUrl),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          section([
+            ListTile(
+              leading: const Icon(Icons.dark_mode_outlined),
+              title: Text(l('theme')),
+              trailing: DropdownButton<String>(
+                value: s.themeCode,
+                underline: const SizedBox.shrink(),
+                onChanged: (v) => n.setTheme(v ?? 'system'),
+                items: [
+                  DropdownMenuItem(value: 'system', child: Text(l('theme_system'))),
+                  DropdownMenuItem(value: 'light', child: Text(l('theme_light'))),
+                  DropdownMenuItem(value: 'dark', child: Text(l('theme_dark'))),
+                ],
+              ),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.format_size),
+              title: Text(l('text_size')),
+              subtitle: Slider(
+                value: s.textScale,
+                min: 0.9,
+                max: 1.4,
+                divisions: 5,
+                onChanged: n.setTextScale,
+              ),
+            ),
+            const Divider(),
+            SwitchListTile(
+              secondary: const Icon(Icons.volume_up_outlined),
+              title: Text(l('auto_read')),
+              value: s.autoRead,
+              onChanged: n.setAutoRead,
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.event),
+              title: Text(l('test_date')),
+              subtitle: Text(s.testDate == null ? l('not_set') : MaterialLocalizations.of(context).formatMediumDate(s.testDate!)),
+              trailing: s.testDate == null
+                  ? null
+                  : TextButton(onPressed: () => n.setTestDate(null), child: Text(l('clear'))),
+              onTap: () async {
+                final now = DateTime.now();
+                final d = await showDatePicker(
+                  context: context,
+                  initialDate: s.testDate ?? now.add(const Duration(days: 30)),
+                  firstDate: now,
+                  lastDate: now.add(const Duration(days: 730)),
+                );
+                if (d != null) n.setTestDate(d);
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: Icon(Icons.delete_outline, color: cs.error),
+              title: Text(l('reset')),
+              onTap: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (c) => AlertDialog(
+                    content: Text(l('reset_confirm')),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l('cancel'))),
+                      TextButton(onPressed: () => Navigator.pop(c, true), child: Text(l('delete'))),
+                    ],
+                  ),
+                );
+                if (ok == true) n.resetProgress();
+              },
+            ),
+          ]),
+          const SizedBox(height: 14),
+          section([
+            ListTile(
+              leading: const Icon(Icons.info_outline),
+              title: Text(l('about_title')),
+              onTap: () => context.push('/about'),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.privacy_tip_outlined),
+              title: Text(l('privacy')),
+              onTap: () => openUrl(AppConfig.privacyPolicyUrl),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.description_outlined),
+              title: Text(l('terms')),
+              onTap: () => openUrl(AppConfig.termsOfUseUrl),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.code),
+              title: Text(AppConfig.developerName, style: t.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+              subtitle: Text(version.isEmpty ? AppConfig.roidnetUrl : '${l('version', {'v': version})}  ·  roidnet.com'),
+              onTap: () => openUrl(AppConfig.roidnetUrl),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

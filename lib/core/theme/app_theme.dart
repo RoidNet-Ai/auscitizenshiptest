@@ -1,0 +1,136 @@
+import 'package:material_ui/material_ui.dart';
+
+/// "Outback and coast" identity: sand paper, eucalyptus teal, wattle gold and
+/// red ochre. Every text/background pair meets WCAG AA in both themes
+/// (checked by test/contrast_audit_test.dart).
+class AppColors {
+  static const Color teal = Color(0xFF0B5563);
+  static const Color tealDeep = Color(0xFF073A44);
+  static const Color gold = Color(0xFFF2B01E);
+  static const Color goldDeep = Color(0xFF7A5200);
+  static const Color ochre = Color(0xFF9E3D17);
+  static const Color sand = Color(0xFFFBF6EA);
+  static const Color sandDeep = Color(0xFFF1E8D3);
+  static const Color night = Color(0xFF0E1A1C);
+  static const Color nightCard = Color(0xFF172629);
+
+  static const Color goodLight = Color(0xFF14663A);
+  static const Color goodDark = Color(0xFF5FD38C);
+  static const Color badLight = Color(0xFFA32A1B);
+  static const Color badDark = Color(0xFFFF9A86);
+  static const Color tealDark = Color(0xFF7CD0D8);
+  static const Color goldText = Color(0xFFF4C14F);
+
+  static bool isDark(BuildContext c) => Theme.of(c).brightness == Brightness.dark;
+  static Color good(BuildContext c) => isDark(c) ? goodDark : goodLight;
+  static Color bad(BuildContext c) => isDark(c) ? badDark : badLight;
+  static Color brand(BuildContext c) => isDark(c) ? tealDark : teal;
+  static Color accentText(BuildContext c) => isDark(c) ? goldText : goldDeep;
+}
+
+class AppTheme {
+  static const String display = 'Fraunces';
+
+  static ThemeData build(Brightness brightness, {required bool arabic}) {
+    final dark = brightness == Brightness.dark;
+    final base = ColorScheme.fromSeed(
+      seedColor: AppColors.teal,
+      brightness: brightness,
+    );
+    final scheme = base.copyWith(
+      primary: dark ? AppColors.tealDark : AppColors.teal,
+      onPrimary: dark ? AppColors.night : Colors.white,
+      primaryContainer: dark ? const Color(0xFF123D45) : const Color(0xFFD4ECEF),
+      onPrimaryContainer: dark ? const Color(0xFFD4F1F4) : AppColors.tealDeep,
+      secondary: dark ? AppColors.goldText : AppColors.goldDeep,
+      onSecondary: dark ? AppColors.night : Colors.white,
+      secondaryContainer: AppColors.gold,
+      onSecondaryContainer: const Color(0xFF2A1C00),
+      tertiary: dark ? AppColors.badDark : AppColors.ochre,
+      surface: dark ? AppColors.night : AppColors.sand,
+      onSurface: dark ? const Color(0xFFEAF2F2) : const Color(0xFF1B2426),
+      onSurfaceVariant: dark ? const Color(0xFFB4C6C8) : const Color(0xFF4A5A5C),
+      surfaceContainerLowest: dark ? AppColors.night : const Color(0xFFFFFDF8),
+      surfaceContainerLow: dark ? AppColors.nightCard : const Color(0xFFFFFDF8),
+      surfaceContainer: dark ? AppColors.nightCard : AppColors.sandDeep,
+      surfaceContainerHigh: dark ? const Color(0xFF1D3236) : AppColors.sandDeep,
+      outline: dark ? const Color(0xFF5E7679) : const Color(0xFF7A8A8C),
+      outlineVariant: dark ? const Color(0xFF2E4448) : const Color(0xFFD9CFB8),
+      error: dark ? AppColors.badDark : AppColors.badLight,
+    );
+    final family = arabic ? 'Almarai' : null;
+    final text = ThemeData(brightness: brightness).textTheme.apply(
+      fontFamily: family,
+      bodyColor: scheme.onSurface,
+      displayColor: scheme.onSurface,
+    );
+    final head = arabic ? 'Almarai' : display;
+    TextStyle h(TextStyle? s, double size, FontWeight w) => (s ?? const TextStyle())
+        .copyWith(fontFamily: head, fontSize: size, fontWeight: w, height: 1.15);
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      fontFamily: family,
+      textTheme: text.copyWith(
+        headlineLarge: h(text.headlineLarge, 32, FontWeight.w700),
+        headlineMedium: h(text.headlineMedium, 26, FontWeight.w700),
+        headlineSmall: h(text.headlineSmall, 22, FontWeight.w700),
+        titleLarge: h(text.titleLarge, 20, FontWeight.w700),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        color: scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      appBarTheme: AppBarTheme(
+        centerTitle: false,
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: h(text.titleLarge, 20, FontWeight.w700)
+            .copyWith(color: scheme.onSurface),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: scheme.surfaceContainerLow,
+        indicatorColor: scheme.primaryContainer,
+        labelTextStyle: WidgetStatePropertyAll(
+          TextStyle(
+            fontFamily: family,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: scheme.onSurface,
+          ),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          textStyle: TextStyle(
+            fontFamily: family,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(52),
+          side: BorderSide(color: scheme.outline),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          textStyle: TextStyle(
+            fontFamily: family,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
+    );
+  }
+}
