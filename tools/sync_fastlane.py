@@ -25,6 +25,7 @@ for loc, lang in PLAY.items():
     cp(S / 'play' / lang / 'full.txt', d / 'full_description.txt')
     cp(S / 'play' / lang / 'short.txt', d / 'short_description.txt')
     cp(S / 'play' / lang / 'title.txt', d / 'title.txt')
+    cp(S / 'play' / lang / 'whats_new.txt', d / 'changelogs' / '1.txt')
     cp(S / 'feature' / f'feature_{lang}.png', d / 'images' / 'featureGraphic.png')
     sync_dir(S / 'screenshots' / 'play' / lang, d / 'images' / 'phoneScreenshots')
 
