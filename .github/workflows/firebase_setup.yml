@@ -31,8 +31,15 @@ jobs:
             app=$(curl -fsS -H "Authorization: Bearer $TOKEN" "$API/${kind}Apps" | jq -r --arg f "$field" --arg p "$id" '[.apps[]? | select(.[$f]==$p) | .appId][0] // empty')
             if [ -z "$app" ]; then
               echo "$kind app not registered, creating"
-              op=$(curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-                -d "{\"$field\":\"$id\",\"displayName\":\"$DISPLAY_NAME\"}" "$API/${kind}Apps" | jq -r .name)
+              op=""
+              for try in 1 2 3 4 5; do
+                resp=$(curl -sS -w '\n%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+                  -d "{\"$field\":\"$id\",\"displayName\":\"$DISPLAY_NAME\"}" "$API/${kind}Apps")
+                code=${resp##*$'\n'}
+                if [ "$code" = 200 ]; then op=$(sed '$d' <<<"$resp" | jq -r .name); break; fi
+                echo "create $kind: HTTP $code, retry $try in 30s"; sleep 30
+              done
+              [ -n "$op" ] || { echo "$kind create failed"; exit 1; }
               for i in $(seq 1 20); do
                 r=$(curl -fsS -H "Authorization: Bearer $TOKEN" "https://firebase.googleapis.com/v1beta1/$op")
                 [ "$(jq -r '.done // false' <<<"$r")" = true ] && break; sleep 3
