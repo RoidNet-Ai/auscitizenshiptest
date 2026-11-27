@@ -7,6 +7,7 @@ import '../../core/services/pro_gate.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/topic_art.dart';
 
 class PartPage extends ConsumerWidget {
   const PartPage({super.key, required this.part});
@@ -36,7 +37,8 @@ class PartPage extends ConsumerWidget {
               return Card(
                 clipBehavior: Clip.antiAlias,
                 child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  leading: TopicArt.topic(topicId: tp.id, part: part, size: 56),
                   title: Text(tp.titleIn(lang), style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text('${l('questions_n', {'n': qs.length})}  ·  ${l('part_progress', {'a': done, 'b': qs.length})}'),
                   trailing: Icon(done == qs.length && qs.isNotEmpty ? Icons.check_circle : Icons.chevron_right,
