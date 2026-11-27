@@ -157,6 +157,14 @@ Future<void> _shoot(WidgetTester tester, String lang) async {
   await _settle(tester);
   await _save(tester, 'testday$sfx');
 
+  _go(tester, '/part/3');
+  await _settle(tester);
+  await _save(tester, 'part$sfx');
+
+  _go(tester, '/settings');
+  await _settle(tester);
+  await _save(tester, 'settings$sfx');
+
   _go(tester, '/practice');
   await _settle(tester);
   await _save(tester, 'practice$sfx');

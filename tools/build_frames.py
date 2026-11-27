@@ -28,7 +28,12 @@ FRAMES = [
      'تابع تقدّمك', 'شاهد جاهزيتك\nتزداد'),
     ('testday', 'TEST DAY', 'Know what happens,\nstep by step',
      'يوم الاختبار', 'اعرف ما سيحدث\nخطوة بخطوة'),
+    ('part', 'FOLLOW THE BOOK', 'Four parts,\none clear path',
+     'اتبع الكتاب', 'أربعة أجزاء\nومسار واضح'),
+    ('settings', 'YOUR WAY', 'English or Arabic,\nlight or dark',
+     'على طريقتك', 'عربي أو إنجليزي\nفاتح أو داكن'),
 ]
+PLAY_FRAMES = 8
 
 
 def rounded(im, r):
@@ -83,12 +88,25 @@ def feature(suffix):
     d = ImageDraw.Draw(im)
     d.rectangle([0, H - 14, W, H], fill=GOLD)
     title = 'اختبار الجنسية الأسترالية' if rtl else 'Australian\nCitizenship Test'
-    sub = 'أسئلة أصلية  ·  بوابة القيم  ·  اختبار تجريبي' if rtl else 'Values Gate  •  Mock test  •  306 questions'
+    sub = 'Values Gate  •  Mock test  •  306 questions'
     tf = ImageFont.truetype(AR if rtl else FR, 56 if rtl else 62)
     sf = ImageFont.truetype(ARB if rtl else FR, 24)
     cx = 300 if not rtl else 360
     text(d, (cx, 190), title, tf, (255, 255, 255), rtl, 'mm')
-    text(d, (cx, 350), sub, sf, GOLD, rtl, 'mm')
+    if rtl:
+        segs = ['أسئلة أصلية', 'بوابة القيم', 'اختبار تجريبي']
+        kw = dict(direction='rtl', language='ar')
+        ws = [d.textlength(t, font=sf, **kw) for t in segs]
+        gap = 34
+        x = cx + (sum(ws) + gap * 2) / 2  # start at right edge
+        for k, (t, w) in enumerate(zip(segs, ws)):
+            d.text((x, 350), t, font=sf, fill=GOLD, anchor='rm', **kw)
+            x -= w
+            if k < 2:
+                d.ellipse([x - gap / 2 - 4, 346, x - gap / 2 + 4, 354], fill=GOLD)
+                x -= gap
+    else:
+        text(d, (cx, 350), sub, sf, GOLD, rtl, 'mm')
     shot = Image.open(f'{SHOTS}/home{suffix}.png').convert('RGB')
     pw = 270
     ph = int(pw * shot.height / shot.width)
@@ -107,6 +125,8 @@ for suffix, lang in [('', 'en'), ('_ar', 'ar')]:
         out = f'store/screenshots/{sub}/{lang}'
         os.makedirs(out, exist_ok=True)
         for i, (n, e, h, ea, ha) in enumerate(FRAMES):
+            if sub == 'play' and i >= PLAY_FRAMES:
+                continue
             if lang == 'ar':
                 im = frame(n, ea, ha, None, *size, i % 2 == 1, suffix)
             else:
