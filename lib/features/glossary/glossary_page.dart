@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
+import '../../core/services/pro_gate.dart';
 import '../../core/services/tts_service.dart';
 
 class GlossaryPage extends ConsumerStatefulWidget {
@@ -20,9 +21,10 @@ class _GlossaryPageState extends ConsumerState<GlossaryPage> {
     final l = L.of(context);
     final c = ref.watch(contentProvider).value;
     if (c == null) return const Scaffold();
+    final lang = L.code(context);
     final q = _q.trim().toLowerCase();
     final list = c.glossary
-        .where((g) => q.isEmpty || g.term.toLowerCase().contains(q) || g.def.toLowerCase().contains(q) || g.ar.contains(q))
+        .where((g) => q.isEmpty || g.term.toLowerCase().contains(q) || g.def.toLowerCase().contains(q) || (g.meaning(lang)?.toLowerCase().contains(q) ?? false))
         .toList()
       ..sort((a, b) => a.term.compareTo(b.term));
     final cs = Theme.of(context).colorScheme;
@@ -66,13 +68,17 @@ class _GlossaryPageState extends ConsumerState<GlossaryPage> {
                                   IconButton(
                                     tooltip: l('listen'),
                                     icon: const Icon(Icons.volume_up, size: 20),
-                                    onPressed: () => ref.read(ttsProvider).speak(g.term),
+                                    onPressed: () {
+                                      if (requirePro(context, ref)) ref.read(ttsProvider).speak(g.term);
+                                    },
                                   ),
                                 ],
                               ),
                               Directionality(textDirection: TextDirection.ltr, child: Text(g.def, style: t.bodyMedium)),
-                              const SizedBox(height: 8),
-                              Text(g.ar, style: t.bodyMedium?.copyWith(color: cs.onSurfaceVariant, fontFamily: 'Almarai')),
+                              if (g.meaning(lang) case final m?) ...[
+                                const SizedBox(height: 8),
+                                Text(m, style: t.bodyMedium?.copyWith(color: cs.onSurfaceVariant, fontFamily: lang == 'ar' ? 'Almarai' : null)),
+                              ],
                             ],
                           ),
                         ),

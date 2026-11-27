@@ -52,6 +52,37 @@ def main() -> int:
                 "id": f"p{part}q{n:03d}", "part": part, "topic": topic, "page": int(page),
                 "q": stem, "o": opts, "why": why, "v": values,
             })
+    pages = {}
+    for q in out:
+        pages.setdefault(q["topic"], q["page"])
+    topic_part = {t: p for p, ts in TOPICS.items() for t in ts}
+    n = 0
+    for no, raw in enumerate((SRC / "questions_c.txt").read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        f = [x.strip() for x in line.split("|")]
+        where = f"c:{no}"
+        if len(f) != 8:
+            errors.append(f"{where}: expected 8 fields, got {len(f)}")
+            continue
+        topic, page, stem, c, w1, w2, w3, why = f
+        if topic not in topic_part:
+            errors.append(f"{where}: unknown topic {topic}")
+            continue
+        opts = [c, w1, w2, w3]
+        if len({o.lower() for o in opts}) != 4 or not all(opts):
+            errors.append(f"{where}: options must be 4 distinct non-empty")
+        if stem.lower() in seen:
+            errors.append(f"{where}: duplicate stem")
+        seen.add(stem.lower())
+        n += 1
+        part = topic_part[topic]
+        out.append({
+            "id": f"cq{n:03d}", "part": part, "topic": topic,
+            "page": pages[topic] if page == "auto" else int(page),
+            "q": stem, "o": opts, "why": why, "v": part == 4, "h": True,
+        })
     if errors:
         print("\n".join(errors))
         return 1

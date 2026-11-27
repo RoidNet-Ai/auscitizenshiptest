@@ -94,6 +94,18 @@ class AppState {
     this.mocks = const [],
     this.gateRuns = const [],
     this.studyDays = const [],
+    this.goal = '',
+    this.paywallClosedOnce = false,
+    this.welcomeShown = false,
+    this.lastPaywallMs = 0,
+    this.dailyGoal = 10,
+    this.dayCounts = const {},
+    this.dailyDoneDay = '',
+    this.reminderOn = false,
+    this.reminderMinutes = 1140,
+    this.reviewAsked = false,
+    this.recentMockIds = const [],
+    this.guideRead = const [],
   });
 
   factory AppState.fromJson(Map<String, dynamic> j) => AppState(
@@ -115,6 +127,20 @@ class AppState {
     ],
     gateRuns: List<bool>.from(j['gate'] as List? ?? []),
     studyDays: List<String>.from(j['days'] as List? ?? []),
+    goal: j['goal'] as String? ?? '',
+    paywallClosedOnce: j['pwClosed'] as bool? ?? false,
+    welcomeShown: j['welcome'] as bool? ?? false,
+    lastPaywallMs: j['pwMs'] as int? ?? 0,
+    dailyGoal: j['dg'] as int? ?? 10,
+    dayCounts: {
+      for (final e in (j['dc'] as Map<String, dynamic>? ?? {}).entries) e.key: e.value as int,
+    },
+    dailyDoneDay: j['dd'] as String? ?? '',
+    reminderOn: j['rem'] as bool? ?? false,
+    reminderMinutes: j['remMin'] as int? ?? 1140,
+    reviewAsked: j['rev'] as bool? ?? false,
+    recentMockIds: List<String>.from(j['rm'] as List? ?? []),
+    guideRead: List<String>.from(j['gr'] as List? ?? []),
   );
 
   final bool onboarded;
@@ -132,7 +158,43 @@ class AppState {
   /// ISO dates (yyyy-mm-dd) on which the user answered something.
   final List<String> studyDays;
 
-  bool get isArabic => langCode == 'ar';
+  /// Onboarding goal: first, refresh or learn.
+  final String goal;
+
+  /// True once the user has closed a paywall.
+  final bool paywallClosedOnce;
+
+  /// True once the one-time welcome offer has been shown.
+  final bool welcomeShown;
+  final int lastPaywallMs;
+
+  /// Questions to answer per day, and answers counted per ISO day (last 30 days).
+  final int dailyGoal;
+  final Map<String, int> dayCounts;
+
+  /// ISO day on which the question of the day was answered.
+  final String dailyDoneDay;
+  final bool reminderOn;
+
+  /// Reminder time as minutes since midnight (default 19:00).
+  final int reminderMinutes;
+
+  /// True once the store review prompt has been requested.
+  final bool reviewAsked;
+
+  /// Question ids from the last few mock tests, so the next one starts fresh.
+  final List<String> recentMockIds;
+
+  /// Study guide chapters (topic ids) the user marked as read.
+  final List<String> guideRead;
+
+  int answeredOn(DateTime d) => dayCounts[dayKey(d)] ?? 0;
+
+  int mocksOn(DateTime d) {
+    final k = dayKey(d);
+    return mocks.where((m) => dayKey(m.date) == k).length;
+  }
+
 
   CardProgress card(String id) => cards[id] ?? const CardProgress();
 
@@ -150,7 +212,8 @@ class AppState {
       .where((c) => c.seen && c.dueMs <= now.millisecondsSinceEpoch)
       .length;
 
-  int get masteredCount => cards.values.where((c) => c.mastered).length;
+  /// Mastered questions among [qs]. Pass the standard bank so the Challenge tier never counts.
+  int masteredIn(Iterable<Question> qs) => qs.where((q) => card(q.id).mastered).length;
 
   /// Consecutive study days ending today or yesterday.
   int streakDays(DateTime now) {
@@ -182,6 +245,18 @@ class AppState {
     List<MockResult>? mocks,
     List<bool>? gateRuns,
     List<String>? studyDays,
+    String? goal,
+    bool? paywallClosedOnce,
+    bool? welcomeShown,
+    int? lastPaywallMs,
+    int? dailyGoal,
+    Map<String, int>? dayCounts,
+    String? dailyDoneDay,
+    bool? reminderOn,
+    int? reminderMinutes,
+    bool? reviewAsked,
+    List<String>? recentMockIds,
+    List<String>? guideRead,
   }) => AppState(
     onboarded: onboarded ?? this.onboarded,
     themeCode: themeCode ?? this.themeCode,
@@ -193,6 +268,18 @@ class AppState {
     mocks: mocks ?? this.mocks,
     gateRuns: gateRuns ?? this.gateRuns,
     studyDays: studyDays ?? this.studyDays,
+    goal: goal ?? this.goal,
+    paywallClosedOnce: paywallClosedOnce ?? this.paywallClosedOnce,
+    welcomeShown: welcomeShown ?? this.welcomeShown,
+    lastPaywallMs: lastPaywallMs ?? this.lastPaywallMs,
+    dailyGoal: dailyGoal ?? this.dailyGoal,
+    dayCounts: dayCounts ?? this.dayCounts,
+    dailyDoneDay: dailyDoneDay ?? this.dailyDoneDay,
+    reminderOn: reminderOn ?? this.reminderOn,
+    reminderMinutes: reminderMinutes ?? this.reminderMinutes,
+    reviewAsked: reviewAsked ?? this.reviewAsked,
+    recentMockIds: recentMockIds ?? this.recentMockIds,
+    guideRead: guideRead ?? this.guideRead,
   );
 
   Map<String, dynamic> toJson() => {
@@ -206,6 +293,18 @@ class AppState {
     'mocks': [for (final m in mocks) m.toJson()],
     'gate': gateRuns,
     'days': studyDays,
+    'goal': goal,
+    'pwClosed': paywallClosedOnce,
+    'welcome': welcomeShown,
+    'pwMs': lastPaywallMs,
+    'dg': dailyGoal,
+    'dc': dayCounts,
+    'dd': dailyDoneDay,
+    'rem': reminderOn,
+    'remMin': reminderMinutes,
+    'rev': reviewAsked,
+    'rm': recentMockIds,
+    'gr': guideRead,
   };
 }
 
@@ -233,8 +332,30 @@ class AppNotifier extends Notifier<AppState> {
 
   DateTime get _now => ref.read(clockProvider)();
 
-  void finishOnboarding({DateTime? testDate}) =>
-      _set(state.copyWith(onboarded: true, testDate: testDate));
+  void finishOnboarding({DateTime? testDate, String goal = ''}) =>
+      _set(state.copyWith(onboarded: true, testDate: testDate, goal: goal));
+
+  void paywallClosed() => _set(state.copyWith(
+    paywallClosedOnce: true,
+    lastPaywallMs: _now.millisecondsSinceEpoch,
+  ));
+
+  void setDailyGoal(int n) => _set(state.copyWith(dailyGoal: n));
+  void setReminder({required bool on, int? minutes}) =>
+      _set(state.copyWith(reminderOn: on, reminderMinutes: minutes));
+  void setGuideRead(String topicId, {required bool read}) {
+    final all = {...state.guideRead};
+    read ? all.add(topicId) : all.remove(topicId);
+    _set(state.copyWith(guideRead: all.toList()));
+  }
+
+  void markReviewAsked() => _set(state.copyWith(reviewAsked: true));
+  void markDailyDone() => _set(state.copyWith(dailyDoneDay: AppState.dayKey(_now)));
+
+  void welcomeOfferShown() => _set(state.copyWith(welcomeShown: true));
+
+  void paywallShownNow() =>
+      _set(state.copyWith(lastPaywallMs: _now.millisecondsSinceEpoch));
 
   void setTheme(String code) => _set(state.copyWith(themeCode: code));
   void setLang(String code) => _set(state.copyWith(langCode: code));
@@ -261,10 +382,17 @@ class AppNotifier extends Notifier<AppState> {
     final days = state.studyDays.contains(today)
         ? state.studyDays
         : [...state.studyDays, today];
-    _set(state.copyWith(cards: cards, studyDays: days));
+    final counts = {...state.dayCounts, today: (state.dayCounts[today] ?? 0) + 1};
+    if (counts.length > 30) {
+      final keys = counts.keys.toList()..sort();
+      for (final k in keys.take(counts.length - 30)) {
+        counts.remove(k);
+      }
+    }
+    _set(state.copyWith(cards: cards, studyDays: days, dayCounts: counts));
   }
 
-  void recordMock(Verdict v) {
+  void recordMock(Verdict v, Iterable<String> questionIds) {
     final all = [
       ...state.mocks,
       MockResult(
@@ -276,7 +404,11 @@ class AppNotifier extends Notifier<AppState> {
         passed: v.passed,
       ),
     ];
-    _set(state.copyWith(mocks: all.length > _maxHistory ? all.sublist(all.length - _maxHistory) : all));
+    final ids = [...state.recentMockIds, ...questionIds];
+    _set(state.copyWith(
+      mocks: all.length > _maxHistory ? all.sublist(all.length - _maxHistory) : all,
+      recentMockIds: ids.length > 100 ? ids.sublist(ids.length - 100) : ids,
+    ));
   }
 
   void recordGateRun({required bool perfect}) {
@@ -291,6 +423,14 @@ class AppNotifier extends Notifier<AppState> {
       langCode: state.langCode,
       textScale: state.textScale,
       autoRead: state.autoRead,
+      goal: state.goal,
+      paywallClosedOnce: state.paywallClosedOnce,
+      welcomeShown: state.welcomeShown,
+      lastPaywallMs: state.lastPaywallMs,
+      dailyGoal: state.dailyGoal,
+      reminderOn: state.reminderOn,
+      reminderMinutes: state.reminderMinutes,
+      reviewAsked: state.reviewAsked,
     ),
   );
 }

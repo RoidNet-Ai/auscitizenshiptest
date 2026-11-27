@@ -12,7 +12,7 @@ class ProgressPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final lang = L.code(context);
     final c = ref.watch(contentProvider).value;
     final s = ref.watch(appProvider);
     if (c == null) return const Scaffold();
@@ -50,7 +50,7 @@ class ProgressPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('${l('part', {'n': p.id})}: ${ar ? p.titleAr : p.title}', style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                      Text('${l('part', {'n': p.id})}: ${p.titleIn(lang)}', style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 8),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),

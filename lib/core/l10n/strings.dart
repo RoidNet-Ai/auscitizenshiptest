@@ -1,14 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Two-language string table. Look up with `L.of(context)('key')`.
+import 'strings_hi.dart';
+import 'strings_vi.dart';
+import 'strings_zh.dart';
+
+/// UI string tables (English, Arabic, Chinese, Vietnamese, Hindi). Look up with `L.of(context)('key')`.
 /// test/strings_test.dart checks every key used in lib/ exists in both maps.
 class L {
   const L(this._m);
 
   final Map<String, String> _m;
 
-  static L of(BuildContext context) =>
-      Localizations.localeOf(context).languageCode == 'ar' ? ar : en;
+  static L of(BuildContext context) => forCode(code(context));
+
+  static String code(BuildContext context) => Localizations.localeOf(context).languageCode;
+
+  static L forCode(String code) => _byCode[code] ?? en;
 
   String call(String key, [Map<String, Object> args = const {}]) {
     var s = _m[key] ?? key;
@@ -18,9 +25,26 @@ class L {
 
   static const L en = L(enStrings);
   static const L ar = L(arStrings);
+  static const Map<String, L> _byCode = {
+    'en': en,
+    'ar': ar,
+    'zh': L(zhStrings),
+    'vi': L(viStrings),
+    'hi': L(hiStrings),
+  };
+
+  /// UI languages: code and the name shown in its own script.
+  static const List<(String, String)> languages = [
+    ('en', 'English'),
+    ('ar', 'العربية'),
+    ('zh', '中文'),
+    ('vi', 'Tiếng Việt'),
+    ('hi', 'हिन्दी'),
+  ];
 }
 
 const Map<String, String> enStrings = {
+  'lang_note': 'Questions and study notes stay in English, like the real test.',
   'app_name': 'Australian Citizenship Test',
   'nav_journey': 'Journey',
   'nav_practice': 'Practice',
@@ -50,7 +74,6 @@ const Map<String, String> enStrings = {
   'learn': 'Learn',
   'quiz': 'Quiz',
   'start': 'Start',
-  'questions_n': '{n} questions',
   'mock_test': 'Mock test',
   'mock_sub': '20 questions, 45 minutes, real pass rules',
   'review_due': 'Smart review',
@@ -98,13 +121,23 @@ const Map<String, String> enStrings = {
   'try_again': 'Try again',
   'done': 'Done',
   'score': 'Score',
+  'guide_title': 'Study guide',
+  'guide_sub': '{a} of {b} chapters read',
+  'guide_continue': 'Continue where you stopped',
+  'guide_done': 'All chapters read',
+  'guide_summary': 'Summary',
+  'mark_read': 'Mark as read',
+  'chapter_read': 'Read',
+  'next_chapter': 'Next chapter',
+  'guide_note': 'Notes are written for this app from the book and stay in English, like the real test.',
+  'plan_line': 'About {n} new questions a day to master the bank before your test',
+  'chapter_n': 'Chapter {a} of {b}',
   'learn_cards': 'Key facts',
   'quiz_topic': 'Quiz this topic',
   'read_aloud': 'Read aloud',
   'part_progress': '{a} of {b} mastered',
   'search_words': 'Search words',
   'no_results': 'No matches',
-  'help_ar': 'Arabic help',
   'progress': 'Progress',
   'mastery': 'Mastery',
   'by_part': 'By part',
@@ -132,6 +165,22 @@ const Map<String, String> enStrings = {
   'theme_light': 'Light',
   'theme_dark': 'Dark',
   'text_size': 'Text size',
+  'daily_q': 'Question of the day',
+  'daily_q_sub': 'One question, the same for everyone today',
+  'daily_done': 'Done for today. Back tomorrow.',
+  'daily_goal': 'Daily goal',
+  'goal_today': '{a} of {g} today',
+  'reminders': 'Daily reminder',
+  'reminder_time': 'Reminder time',
+  'reminder_title': 'Citizenship test practice',
+  'reminder_body': 'Your {n} questions for today are waiting.',
+  'challenge': 'Challenge',
+  'challenge_sub': 'Harder questions than the real test',
+  'pro_badge': 'Pro',
+  'mock_limit_title': 'One mock test a day',
+  'mock_limit_body': 'You have used today\'s free mock test. Come back tomorrow, or unlock unlimited mock tests with Pro.',
+  'unlock_pro': 'Unlock with Pro',
+  'questions_n': '{n} questions',
   'auto_read': 'Read questions aloud automatically',
   'test_date': 'Test date',
   'not_set': 'Not set',
@@ -162,9 +211,39 @@ const Map<String, String> enStrings = {
   'skip': 'Skip',
   'tab_practice_hint': 'Pick how you want to practise',
   'back': 'Back',
+  'close': 'Close',
+  'continue': 'Continue',
+  'restore': 'Restore purchases',
+  'paywall_title': 'Study without ads',
+  'paywall_welcome_title': 'A one-time welcome offer',
+  'welcome_offer': 'Welcome offer',
+  'paywall_sub': 'Pick a pass for the weeks before your test.',
+  'pw_b1': 'No ads while Pro is active',
+  'pw_b2': 'Unlimited mock tests (free: one a day) and weak-area drills',
+  'pw_b3': 'Read-aloud audio and the harder Challenge tier',
+  'plan_week': '1 week pass',
+  'plan_week_sub': 'Short on time',
+  'plan_month': '1 month pass',
+  'plan_month_sub': 'Most people prepare in a month',
+  'plan_month_per_week': 'About {p} a week',
+  'plan_lifetime': 'Lifetime',
+  'plan_lifetime_sub': 'Pay once, keep it for good',
+  'most_popular': 'Most popular',
+  'store_unavailable': 'The store is not available right now. Try again later.',
+  'purchase_failed': 'The purchase did not go through. You were not charged.',
+  'nothing_to_restore': 'No earlier purchase found for this account.',
+  'pw_terms': 'The 1 week and 1 month passes are one-time purchases. They do not renew automatically and you are not charged again when they end. Lifetime is a single payment. Payment is charged to your App Store or Google Play account at confirmation.',
+  'remove_ads': 'Remove ads',
+  'pro_active': 'Ad-free pass active. Thank you!',
+  'privacy_choices': 'Ad privacy choices',
+  'onb_goal_q': 'What is your goal?',
+  'goal_first': 'Pass on the first try',
+  'goal_refresh': 'Refresh what I know',
+  'goal_learn': 'Learn about Australia',
 };
 
 const Map<String, String> arStrings = {
+  'lang_note': 'الأسئلة وملاحظات الدراسة تبقى بالإنجليزية، مثل الاختبار الحقيقي.',
   'app_name': 'اختبار الجنسية الأسترالية',
   'nav_journey': 'رحلتي',
   'nav_practice': 'تدرّب',
@@ -242,13 +321,23 @@ const Map<String, String> arStrings = {
   'try_again': 'حاول مجددًا',
   'done': 'تم',
   'score': 'النتيجة',
+  'guide_title': 'دليل الدراسة',
+  'guide_sub': 'قرأت {a} من {b} فصلًا',
+  'guide_continue': 'تابع من حيث توقفت',
+  'guide_done': 'قرأت كل الفصول',
+  'guide_summary': 'ملخص',
+  'mark_read': 'تحديد كمقروء',
+  'chapter_read': 'مقروء',
+  'next_chapter': 'الفصل التالي',
+  'guide_note': 'الملاحظات مكتوبة لهذا التطبيق من الكتاب وتبقى بالإنجليزية كما في الاختبار الحقيقي.',
+  'plan_line': 'نحو {n} أسئلة جديدة يوميًا لإتقان الأسئلة قبل اختبارك',
+  'chapter_n': 'الفصل {a} من {b}',
   'learn_cards': 'أهم المعلومات',
   'quiz_topic': 'اختبر هذا الموضوع',
   'read_aloud': 'قراءة بصوت عالٍ',
   'part_progress': 'أتقنت {a} من {b}',
   'search_words': 'ابحث في المفردات',
   'no_results': 'لا نتائج',
-  'help_ar': 'مساعدة بالعربية',
   'progress': 'التقدّم',
   'mastery': 'الإتقان',
   'by_part': 'حسب الجزء',
@@ -276,6 +365,21 @@ const Map<String, String> arStrings = {
   'theme_light': 'فاتح',
   'theme_dark': 'داكن',
   'text_size': 'حجم الخط',
+  'daily_q': 'سؤال اليوم',
+  'daily_q_sub': 'سؤال واحد، نفسه للجميع اليوم',
+  'daily_done': 'أنجزت اليوم. نراك غدًا.',
+  'daily_goal': 'الهدف اليومي',
+  'goal_today': '{a} من {g} اليوم',
+  'reminders': 'تذكير يومي',
+  'reminder_time': 'وقت التذكير',
+  'reminder_title': 'تدرّب لاختبار الجنسية',
+  'reminder_body': 'أسئلتك اليوم ({n}) بانتظارك.',
+  'challenge': 'التحدي',
+  'challenge_sub': 'أسئلة أصعب من الاختبار الحقيقي',
+  'pro_badge': 'Pro',
+  'mock_limit_title': 'اختبار تجريبي واحد يوميًا',
+  'mock_limit_body': 'استخدمت الاختبار التجريبي المجاني اليوم. عد غدًا، أو افتح اختبارات غير محدودة مع Pro.',
+  'unlock_pro': 'افتح مع Pro',
   'auto_read': 'قراءة الأسئلة تلقائيًا',
   'test_date': 'موعد الاختبار',
   'not_set': 'غير محدد',
@@ -306,4 +410,33 @@ const Map<String, String> arStrings = {
   'skip': 'تخطَّ',
   'tab_practice_hint': 'اختر طريقة التدرّب',
   'back': 'رجوع',
+  'close': 'إغلاق',
+  'continue': 'متابعة',
+  'restore': 'استعادة المشتريات',
+  'paywall_title': 'ادرس بلا إعلانات',
+  'paywall_welcome_title': 'عرض ترحيبي لمرة واحدة',
+  'welcome_offer': 'عرض ترحيبي',
+  'paywall_sub': 'اختر تذكرة للأسابيع التي تسبق اختبارك.',
+  'pw_b1': 'بدون إعلانات طوال مدة Pro',
+  'pw_b2': 'اختبارات تجريبية غير محدودة (المجاني: واحد يوميًا) وتدريب على نقاط الضعف',
+  'pw_b3': 'قراءة صوتية للأسئلة ومستوى التحدي الأصعب',
+  'plan_week': 'تذكرة أسبوع',
+  'plan_week_sub': 'وقتك ضيق',
+  'plan_month': 'تذكرة شهر',
+  'plan_month_sub': 'معظم الناس يستعدون خلال شهر',
+  'plan_month_per_week': 'نحو {p} في الأسبوع',
+  'plan_lifetime': 'مدى الحياة',
+  'plan_lifetime_sub': 'ادفع مرة واحدة واحتفظ بها',
+  'most_popular': 'الأكثر طلبًا',
+  'store_unavailable': 'المتجر غير متاح الآن. حاول لاحقًا.',
+  'purchase_failed': 'لم تكتمل عملية الشراء. لم يتم خصم أي مبلغ.',
+  'nothing_to_restore': 'لا توجد مشتريات سابقة لهذا الحساب.',
+  'pw_terms': 'تذكرة الأسبوع وتذكرة الشهر عمليتا شراء لمرة واحدة. لا تتجددان تلقائيًا ولن يُخصم منك مبلغ آخر عند انتهائهما. تذكرة مدى الحياة دفعة واحدة. يُخصم المبلغ من حسابك في App Store أو Google Play عند التأكيد.',
+  'remove_ads': 'إزالة الإعلانات',
+  'pro_active': 'تذكرة بلا إعلانات فعّالة. شكرًا لك!',
+  'privacy_choices': 'خيارات خصوصية الإعلانات',
+  'onb_goal_q': 'ما هدفك؟',
+  'goal_first': 'النجاح من أول مرة',
+  'goal_refresh': 'مراجعة ما أعرفه',
+  'goal_learn': 'التعرف على أستراليا',
 };

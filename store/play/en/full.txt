@@ -8,20 +8,33 @@ Five values questions, one wrong answer ends the run. Clear it three times in a 
 REAL-FORMAT MOCK TEST
 20 questions, 45 minutes, a question navigator and no hints until the end. The results page tells you why you passed or not: the overall mark, the values rule, and every answer explained with the page of Our Common Bond.
 
-LEARN THE BOOK
-Short key facts for all four parts of Our Common Bond: Australia and its people, democratic beliefs, rights and liberties, government and the law, and Australian values. Then quiz each topic.
+STUDY GUIDE
+A reader for all four parts of Our Common Bond: Australia and its people, democratic beliefs, rights and liberties, government and the law, and Australian values. Each chapter has plain-English notes and key facts, can be read aloud with Pro, and ends with a quiz on that topic. Your progress shows which chapters you have read.
+
+TEST COUNTDOWN
+Set your test date and see the days left and about how many new questions a day you need to be ready.
+
+DAILY HABIT
+A question of the day, a daily goal you choose (5, 10 or 20) and an optional reminder at the time you pick. Reminders stay on your device and ask permission only when you turn them on.
+
+CHALLENGE TIER
+Questions harder than the real test, so the real one feels easier.
 
 PRACTISE YOUR WAY
-- 306 original questions, each with an explanation and book page
+- 675 original questions, each with an explanation and book page
+- Every mock test starts with questions you have not just seen
 - Smart spaced-repetition review for what you forget
-- Weak spots, quick 10 and topic quizzes
+- Weak-area drills, quick 10 and topic quizzes
 - Read-aloud in an Australian voice, like the real test
-- Glossary of hard words in plain English, with Arabic help
+- Glossary of hard words in plain English, with Arabic, Chinese, Vietnamese and Hindi help
 - Test-day guide and the citizenship pledge
 - Progress, study streak and a countdown to your test date
-- English and Arabic app interface, light and dark mode
+- App interface in English, Arabic, Chinese, Vietnamese and Hindi, light and dark mode
 
 Questions are written for this app from the official study book and stay in English, like the real test.
 
 SOURCE AND DISCLAIMER
 This app is not affiliated with, endorsed by or connected to the Australian Government or the Department of Home Affairs. Content is based on "Australian Citizenship: Our Common Bond" (c) Commonwealth of Australia 2020, licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Always check the official Home Affairs website for current rules.
+
+PRO
+The Values Gate, practice, one full mock test a day and the glossary are included. Pro adds unlimited mock tests, weak-area drills, read-aloud, the Challenge tier and removes ads. Choose a 1 week pass, a 1 month pass or a one-time lifetime unlock. Passes do not renew automatically.

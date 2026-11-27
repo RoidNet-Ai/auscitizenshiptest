@@ -31,7 +31,12 @@ class AppColors {
 class AppTheme {
   static const String display = 'Fraunces';
 
-  static ThemeData build(Brightness brightness, {required bool arabic}) {
+  /// Extra families tried for glyphs the main font lacks. Empty in the app, where the
+  /// platform supplies fallbacks; screenshot tests load Chinese and Hindi fonts here.
+  @visibleForTesting
+  static List<String> fontFallback = const [];
+
+  static ThemeData build(Brightness brightness, {required String lang}) {
     final dark = brightness == Brightness.dark;
     final base = ColorScheme.fromSeed(
       seedColor: AppColors.teal,
@@ -58,13 +63,15 @@ class AppTheme {
       outlineVariant: dark ? const Color(0xFF2E4448) : const Color(0xFFD9CFB8),
       error: dark ? AppColors.badDark : AppColors.badLight,
     );
-    final family = arabic ? 'Almarai' : null;
+    final family = lang == 'ar' ? 'Almarai' : null;
     final text = ThemeData(brightness: brightness).textTheme.apply(
       fontFamily: family,
+      fontFamilyFallback: fontFallback,
       bodyColor: scheme.onSurface,
       displayColor: scheme.onSurface,
     );
-    final head = arabic ? 'Almarai' : display;
+    // Fraunces has no Chinese or Devanagari glyphs: those headings use the system font.
+    final head = switch (lang) { 'ar' => 'Almarai', 'zh' || 'hi' => null, _ => display };
     TextStyle h(TextStyle? s, double size, FontWeight w) => (s ?? const TextStyle())
         .copyWith(fontFamily: head, fontSize: size, fontWeight: w, height: 1.15);
     return ThemeData(
@@ -72,6 +79,7 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
       fontFamily: family,
+      fontFamilyFallback: fontFallback,
       textTheme: text.copyWith(
         headlineLarge: h(text.headlineLarge, 32, FontWeight.w700),
         headlineMedium: h(text.headlineMedium, 26, FontWeight.w700),
@@ -100,6 +108,7 @@ class AppTheme {
         labelTextStyle: WidgetStatePropertyAll(
           TextStyle(
             fontFamily: family,
+            fontFamilyFallback: fontFallback,
             fontSize: 12,
             fontWeight: FontWeight.w600,
             color: scheme.onSurface,
@@ -112,6 +121,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           textStyle: TextStyle(
             fontFamily: family,
+            fontFamilyFallback: fontFallback,
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
@@ -124,6 +134,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           textStyle: TextStyle(
             fontFamily: family,
+            fontFamilyFallback: fontFallback,
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),

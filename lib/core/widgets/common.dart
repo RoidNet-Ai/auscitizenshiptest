@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 
 Future<void> openUrl(String url) =>
@@ -168,6 +169,34 @@ class ActionTile extends StatelessWidget {
               Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Language chooser: shows the current language in its own script.
+class LanguageMenu extends StatelessWidget {
+  const LanguageMenu({super.key, required this.code, required this.onChanged});
+
+  final String code;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = L.languages.firstWhere((e) => e.$1 == code, orElse: () => L.languages.first).$2;
+    return PopupMenuButton<String>(
+      tooltip: L.of(context)('language'),
+      onSelected: onChanged,
+      itemBuilder: (_) => [
+        for (final (c, n) in L.languages)
+          CheckedPopupMenuItem(value: c, checked: c == code, child: Text(n)),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [Text(name, style: const TextStyle(fontWeight: FontWeight.w700)), const Icon(Icons.arrow_drop_down)],
         ),
       ),
     );

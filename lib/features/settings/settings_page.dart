@@ -7,6 +7,10 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/services/ads_service.dart';
+import '../../core/services/pro_gate.dart';
+import '../../core/services/purchase_service.dart';
+import '../../core/services/reminder_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/widgets/common.dart';
 
@@ -25,6 +29,8 @@ class SettingsPage extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
     final version = ref.watch(_versionProvider).value ?? '';
+    final pro = ref.watch(proProvider);
+    final canBuy = ref.read(proProvider.notifier).available;
 
     Widget section(List<Widget> children) => Card(
       child: Column(children: children),
@@ -39,15 +45,8 @@ class SettingsPage extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.language),
               title: Text(l('language')),
-              trailing: SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: 'en', label: Text('EN')),
-                  ButtonSegment(value: 'ar', label: Text('عربي')),
-                ],
-                selected: {s.langCode},
-                onSelectionChanged: (v) => n.setLang(v.first),
-              ),
+              subtitle: Text(l('lang_note')),
+              trailing: LanguageMenu(code: s.langCode, onChanged: n.setLang),
             ),
             const Divider(),
             ListTile(
@@ -123,9 +122,64 @@ class SettingsPage extends ConsumerWidget {
             SwitchListTile(
               secondary: const Icon(Icons.volume_up_outlined),
               title: Text(l('auto_read')),
-              value: s.autoRead,
-              onChanged: n.setAutoRead,
+              value: s.autoRead && ref.watch(unlockedProvider),
+              onChanged: (v) {
+                if (requirePro(context, ref)) n.setAutoRead(v);
+              },
             ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.flag_outlined),
+              title: Text(l('daily_goal')),
+              trailing: SegmentedButton<int>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(value: 5, label: Text('5')),
+                  ButtonSegment(value: 10, label: Text('10')),
+                  ButtonSegment(value: 20, label: Text('20')),
+                ],
+                selected: {s.dailyGoal},
+                onSelectionChanged: (v) {
+                  n.setDailyGoal(v.first);
+                  if (s.reminderOn) {
+                    ref.read(reminderServiceProvider).scheduleDaily(s.reminderMinutes, v.first, lang: s.langCode);
+                  }
+                },
+              ),
+            ),
+            const Divider(),
+            SwitchListTile(
+              secondary: const Icon(Icons.notifications_outlined),
+              title: Text(l('reminders')),
+              value: s.reminderOn,
+              onChanged: (v) async {
+                final svc = ref.read(reminderServiceProvider);
+                if (!v) {
+                  n.setReminder(on: false);
+                  await svc.cancel();
+                  return;
+                }
+                if (!await svc.requestPermission()) return;
+                n.setReminder(on: true);
+                await svc.scheduleDaily(s.reminderMinutes, s.dailyGoal, lang: s.langCode);
+              },
+            ),
+            if (s.reminderOn)
+              ListTile(
+                leading: const Icon(Icons.schedule),
+                title: Text(l('reminder_time')),
+                trailing: Text(TimeOfDay(hour: s.reminderMinutes ~/ 60, minute: s.reminderMinutes % 60).format(context)),
+                onTap: () async {
+                  final t = await showTimePicker(
+                    context: context,
+                    initialTime: TimeOfDay(hour: s.reminderMinutes ~/ 60, minute: s.reminderMinutes % 60),
+                  );
+                  if (t == null) return;
+                  final m = t.hour * 60 + t.minute;
+                  n.setReminder(on: true, minutes: m);
+                  await ref.read(reminderServiceProvider).scheduleDaily(m, s.dailyGoal, lang: s.langCode);
+                },
+              ),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.event),
@@ -165,6 +219,32 @@ class SettingsPage extends ConsumerWidget {
             ),
           ]),
           const SizedBox(height: 14),
+          if (canBuy || adsConfigured) ...[
+            section([
+              if (canBuy)
+                ListTile(
+                  leading: const Icon(Icons.workspace_premium),
+                  title: Text(l('remove_ads')),
+                  subtitle: pro.isPro ? Text(l('pro_active')) : null,
+                  onTap: pro.isPro ? null : () => context.push('/paywall'),
+                ),
+              if (canBuy) const Divider(),
+              if (canBuy)
+                ListTile(
+                  leading: const Icon(Icons.restore),
+                  title: Text(l('restore')),
+                  onTap: () => ref.read(proProvider.notifier).restore(),
+                ),
+              if (canBuy && adsConfigured) const Divider(),
+              if (adsConfigured)
+                ListTile(
+                  leading: const Icon(Icons.ads_click),
+                  title: Text(l('privacy_choices')),
+                  onTap: () => ref.read(adsGateProvider.notifier).showPrivacyOptions(),
+                ),
+            ]),
+            const SizedBox(height: 14),
+          ],
           section([
             ListTile(
               leading: const Icon(Icons.info_outline),

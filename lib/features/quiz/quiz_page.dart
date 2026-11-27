@@ -8,6 +8,10 @@ import '../../core/l10n/strings.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/services/interstitial_service.dart';
+import '../../core/services/pro_gate.dart';
+import '../../core/services/purchase_service.dart';
+import '../paywall/paywall_page.dart';
 import 'question_view.dart';
 
 /// Practice runner with instant feedback. [kind] is topic, quick, review,
@@ -44,6 +48,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       case 'gate':
         _items = QuizEngine.valuesGate(c, rng);
         return;
+      case 'daily':
+        _items = QuizEngine.items([QuizEngine.dailyQuestion(c, now)], rng);
+        return;
+      case 'challenge':
+        pool = c.challenge;
       case 'topic':
         pool = c.forTopic(widget.arg ?? '');
       case 'review':
@@ -55,7 +64,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
             .where((q) => s.card(q.id).wrong > 0 && !s.card(q.id).mastered)
             .toList();
       default:
-        pool = [...c.questions]..shuffle(rng);
+        pool = [...c.standard]..shuffle(rng);
         pool = pool.take(10).toList();
     }
     pool = [...pool]..shuffle(rng);
@@ -73,6 +82,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   void _next() {
     final wrong = _picked != _items[_i].correctIndex;
     final last = _i == _items.length - 1;
+    if (widget.kind == 'daily') ref.read(appProvider.notifier).markDailyDone();
     if (_gate && (wrong || last)) {
       ref.read(appProvider.notifier).recordGateRun(perfect: !wrong && last);
       setState(() => _over = true);
@@ -91,7 +101,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   }
 
   void _autoRead() {
-    if (ref.read(appProvider).autoRead) {
+    if (ref.read(appProvider).autoRead && ref.read(unlockedProvider)) {
       ref.read(ttsProvider).speak(_items[_i].spokenText);
     }
   }
@@ -110,12 +120,14 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     final item = _items[_i];
     return Scaffold(
       appBar: AppBar(
-        title: Text(_gate ? l('values_gate') : l('question_of', {'a': _i + 1, 'b': _items.length})),
+        title: Text(_gate ? l('values_gate') : widget.kind == 'daily' ? l('daily_q') : l('question_of', {'a': _i + 1, 'b': _items.length})),
         actions: [
           IconButton(
             tooltip: l('listen'),
             icon: const Icon(Icons.volume_up),
-            onPressed: () => ref.read(ttsProvider).speak(item.spokenText),
+            onPressed: () {
+              if (requirePro(context, ref)) ref.read(ttsProvider).speak(item.spokenText);
+            },
           ),
         ],
         bottom: PreferredSize(
@@ -199,7 +211,15 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               if (_gate)
                 FilledButton(onPressed: () => context.pushReplacement('/gate'), child: Text(l('try_again'))),
               const SizedBox(height: 10),
-              OutlinedButton(onPressed: () => context.pop(), child: Text(l('done'))),
+              OutlinedButton(
+                onPressed: () {
+                  final router = GoRouter.of(context);
+                  router.pop();
+                  ref.read(interstitialProvider).maybeShow();
+                  if (_gate) PaywallTrigger.maybe(ref, router);
+                },
+                child: Text(l('done')),
+              ),
             ],
           ),
         ),

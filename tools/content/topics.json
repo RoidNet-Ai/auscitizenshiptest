@@ -1,42 +1,644 @@
 {
  "parts": [
-  {"id":1,"title":"Australia and its people","ar":"أستراليا وشعبها","pages":"7-16"},
-  {"id":2,"title":"Democratic beliefs, rights and liberties","ar":"المعتقدات الديمقراطية والحقوق والحريات","pages":"17-22"},
-  {"id":3,"title":"Government and the law","ar":"الحكومة والقانون","pages":"23-32"},
-  {"id":4,"title":"Australian values","ar":"القيم الأسترالية","pages":"33-39"}
+  {
+   "id": 1,
+   "title": "Australia and its people",
+   "ar": "أستراليا وشعبها",
+   "pages": "7-16",
+   "zh": "澳大利亚及其人民",
+   "vi": "Nước Úc và người dân",
+   "hi": "ऑस्ट्रेलिया और उसके लोग"
+  },
+  {
+   "id": 2,
+   "title": "Democratic beliefs, rights and liberties",
+   "ar": "المعتقدات الديمقراطية والحقوق والحريات",
+   "pages": "17-22",
+   "zh": "民主信念、权利与自由",
+   "vi": "Niềm tin dân chủ, quyền và tự do",
+   "hi": "लोकतांत्रिक विश्वास, अधिकार और स्वतंत्रताएँ"
+  },
+  {
+   "id": 3,
+   "title": "Government and the law",
+   "ar": "الحكومة والقانون",
+   "pages": "23-32",
+   "zh": "政府与法律",
+   "vi": "Chính phủ và pháp luật",
+   "hi": "सरकार और कानून"
+  },
+  {
+   "id": 4,
+   "title": "Australian values",
+   "ar": "القيم الأسترالية",
+   "pages": "33-39",
+   "zh": "澳大利亚价值观",
+   "vi": "Các giá trị của Úc",
+   "hi": "ऑस्ट्रेलियाई मूल्य"
+  }
  ],
  "topics": [
-  {"id":"first","part":1,"title":"First Peoples","ar":"السكان الأصليون","facts":["Aboriginal and Torres Strait Islander peoples were the first inhabitants and have the oldest continuous cultures in the world.","Aboriginal peoples arrived between 65,000 and 40,000 years ago, according to the archaeological record.","Aboriginal people are from mainland Australia and Tasmania. Torres Strait Islander people are from islands between northern Queensland and Papua New Guinea.","Their connection to the land shows in stories, art and dance.","They make up about three per cent of the population."]},
-  {"id":"settle","part":1,"title":"Settlement and the gold rush","ar":"الاستيطان وحمى الذهب","facts":["The First Fleet of 11 convict ships arrived from Great Britain on 26 January 1788.","Captain Arthur Phillip was the first Governor of New South Wales.","Convicts were sent because British jails were full.","Gold was found in New South Wales and Victoria in 1851. Chinese people were the first large group of migrants not from Europe.","In ten years the population more than doubled."]},
-  {"id":"nation","part":1,"title":"A new nation","ar":"تأسيس الأمة","facts":["The colonies united as the Commonwealth of Australia in 1901. The population was about four million.","Aboriginal and Torres Strait Islander peoples were counted in population estimates only after the 1967 Referendum.","A big wave of non-British migration came after the Second World War.","English is the national language. More than 100 Aboriginal and Torres Strait Islander languages are also valued."]},
-  {"id":"states","part":1,"title":"States, territories and capitals","ar":"الولايات والأقاليم والعواصم","facts":["Six states and two mainland territories. Canberra (ACT) is the capital, between Sydney and Melbourne.","NSW: Sydney. Vic: Melbourne. Qld: Brisbane. WA: Perth. SA: Adelaide. Tas: Hobart. NT: Darwin.","Largest state: Western Australia. Second: Queensland. Smallest: Tasmania. Smallest mainland state: Victoria.","Icons: Opera House and Harbour Bridge (NSW), 12 Apostles (Vic), Great Barrier Reef (Qld), Uluru (NT), Barossa Valley (SA), Cradle Mountain (Tas), Ningaloo and Kimberley (WA)."]},
-  {"id":"traditions","part":1,"title":"Welcome and Acknowledgement of Country","ar":"الترحيب بالأرض والاعتراف بها","facts":["A Welcome to Country is performed by an Aboriginal or Torres Strait Islander custodian of the local region, usually first at an event.","It can be songs, dances, smoking ceremonies or speeches.","An Acknowledgement of Country can be given by anyone and pays respect to Traditional Custodians and Elders."]},
-  {"id":"days","part":1,"title":"Australia Day and Anzac Day","ar":"يوم أستراليا ويوم أنزاك","facts":["Australia Day is 26 January, the anniversary of the First Fleet arrival. It is a public holiday in every state and territory.","The Prime Minister announces the Australian of the Year Awards in Canberra.","Anzac Day is 25 April, named after the Australian and New Zealand Army Corps who landed at Gallipoli in 1915.","Anzac Day is a solemn day to remember all Australians who served and died."]},
-  {"id":"flags","part":1,"title":"Flags","ar":"الأعلام","facts":["National Flag: blue, white and red. Union Jack, Commonwealth Star (7 points: six states and the territories) and the Southern Cross.","Aboriginal Flag: black (Aboriginal peoples), red (the earth), yellow circle (the sun).","Torres Strait Islander Flag: green (land), blue (sea), black (people), white headdress and star.","All three flags are officially recognised."]},
-  {"id":"symbols","part":1,"title":"National symbols","ar":"الرموز الوطنية","facts":["Commonwealth Coat of Arms: shield for the six states, with a kangaroo and an emu.","National flower: golden wattle. National colours: green and gold. National gemstone: opal.","National anthem: Advance Australia Fair."]},
-  {"id":"beliefs","part":2,"title":"Democratic beliefs","ar":"المعتقدات الديمقراطية","facts":["Australia is a parliamentary democracy. Power comes from the people, who vote for their representatives.","Rule of Law: everyone is equal under the law, and no person, group or religious rule is above it.","Change should come by discussion, peaceful persuasion and the democratic process. Violence is rejected.","Every individual has equal rights and must be treated with dignity and respect."]},
-  {"id":"freedoms","part":2,"title":"Our freedoms","ar":"حرياتنا","facts":["Speech and expression: say, write and create what you think, within the law. Peaceful protest is allowed.","Religion: no official religion, and a secular government. Where a religious practice conflicts with the law, Australian law prevails.","Association: join or leave any legal group. Nobody can be forced to join."]},
-  {"id":"equality","part":2,"title":"Equality and a fair go","ar":"المساواة والفرصة العادلة","facts":["Men and women have equal rights. Discrimination because of gender is against the law.","A fair go: success should depend on talent, work and effort, not wealth or background.","There are no formal class distinctions."]},
-  {"id":"duties","part":2,"title":"Responsibilities of citizens","ar":"واجبات المواطن","facts":["Obey the laws of Australia.","Vote in federal, state or territory elections and in a referendum (age 18 or over, compulsory).","Defend Australia should the need arise. Defence Force service itself is voluntary.","Serve on a jury if called (age 18 or over, on the electoral roll)."]},
-  {"id":"privileges","part":2,"title":"Privileges of citizens","ar":"امتيازات المواطن","facts":["Vote in elections and referendums.","Apply for citizenship by descent for children born overseas.","Apply for jobs in the Australian Public Service and the Australian Defence Force.","Seek election to parliament (18 or over, not a dual citizen).","Apply for an Australian passport and re-enter Australia freely.","Ask for consular assistance overseas. You must still obey the laws of that country."]},
-  {"id":"participate","part":2,"title":"Taking part and paying tax","ar":"المشاركة ودفع الضرائب","facts":["Join community groups, volunteer and take part in political life.","Paying tax is required by law. The Australian Taxation Office (ATO) collects it.","Tax pays for healthcare, education, defence, roads, railways and social security."]},
-  {"id":"vote","part":3,"title":"Voting","ar":"التصويت","facts":["Citizens aged 18 or over must enrol and vote. Not voting without a good reason can mean a fine.","The Australian Electoral Commission (AEC) runs federal elections and is independent of government.","Voting is by secret ballot.","You can contact your elected representative to raise concerns."]},
-  {"id":"federation","part":3,"title":"Federation and the Constitution","ar":"الاتحاد والدستور","facts":["Before 1901 there were six separate British colonies. They united on 1 January 1901.","The Constitution sets out the basic rules of government. It was passed as part of a British Act in 1900.","It created the Parliament (House of Representatives and Senate) and the High Court.","Only a referendum can change it, needing a double majority: most voters in most states and most voters nationally. The 1967 Referendum got more than 90 per cent Yes."]},
-  {"id":"powers","part":3,"title":"Separation of powers","ar":"فصل السلطات","facts":["Legislative power (make laws): Parliament.","Executive power (put laws into practice): the Prime Minister, ministers and the Governor-General.","Judicial power (interpret and apply laws): judges and courts, independent of parliament and government.","Dividing power stops one person or group holding it all."]},
-  {"id":"head","part":3,"title":"Head of State and leaders","ar":"رئيس الدولة والقادة","facts":["Head of State: the King of Australia, King Charles III. Australia is a constitutional monarchy. The King has no day-to-day role.","The Governor-General represents the King, stays neutral, gives Royal Assent, starts the federal election process and is Commander-in-Chief of the Defence Force.","Prime Minister leads the Australian Government. Premier leads a state. Chief Minister leads a territory. Mayor or Shire President leads local government.","Each state has a governor. The Northern Territory has an Administrator."]},
-  {"id":"parliament","part":3,"title":"Parliament and the levels of government","ar":"البرلمان ومستويات الحكم","facts":["House of Representatives (Lower House, People's House): over 150 members. Seats depend on population.","Senate (Upper House, States' House): 76 senators. 12 for each state and 2 each for the ACT and NT.","States have rights recognised by the Constitution. Territory laws can be altered by the Australian Government."]},
-  {"id":"levels","part":3,"title":"What each level of government does","ar":"ما يفعله كل مستوى حكومي","facts":["Australian Government: taxation, defence, immigration and citizenship, foreign affairs, social security, trade, postal services, airports.","State and territory governments: hospitals, schools, roads and railways, police and ambulance, public transport, forestry.","Local governments: local roads, parks, rubbish collection, libraries, building permits, animal control."]},
-  {"id":"parties","part":3,"title":"Political parties and forming government","ar":"الأحزاب السياسية وتشكيل الحكومة","facts":["Main parties: Liberal, Australian Labor Party, Nationals, Australian Greens. Independents belong to no party.","The party or coalition with the majority in the House of Representatives forms government. Its leader is the Prime Minister.","The second largest group is the Opposition.","Ministers lead portfolios. The most important make up the Cabinet."]},
-  {"id":"laws","part":3,"title":"How laws are made","ar":"كيف تُسن القوانين","facts":["A proposal for a new or changed law is called a Bill.","Both Houses debate and vote. If the majority in each agrees, it goes to the Governor-General.","The Governor-General signs it: Royal Assent. Then it is law."]},
-  {"id":"enforce","part":3,"title":"Courts, juries and police","ar":"المحاكم والمحلفون والشرطة","facts":["Courts are independent and decide only on the evidence. Judges cannot lose their jobs for unwelcome decisions.","People are innocent until found guilty. Everyone has the right to a lawyer.","A jury of ordinary citizens decides guilty or not guilty. The judge decides the penalty.","Police keep peace and order and are independent of government. The Australian Federal Police handle federal crimes. Bribing police, even offering, is a crime."]},
-  {"id":"crime","part":3,"title":"Crimes and road rules","ar":"الجرائم وقواعد السير","facts":["Not knowing the law is no excuse.","Serious crimes include murder, assault, armed robbery, fraud, dangerous driving, illegal drugs and sex with a child under the age of consent.","Domestic and family violence is against the law. In danger? Contact the police.","Traffic rules are set by states and territories: seatbelts for everyone, approved car seats for children, no hand-held phones, no drink or drug driving."]},
-  {"id":"rule","part":4,"title":"Commitment to the Rule of Law","ar":"الالتزام بسيادة القانون","facts":["All Australians are equal in relation to the law and no one is above it.","You should obey the law even if no one is watching.","Laws apply to everyone, whatever their background or culture.","Support the lawful actions of the police and obey lawful requests."]},
-  {"id":"democracy","part":4,"title":"Parliamentary democracy","ar":"الديمقراطية البرلمانية","facts":["Laws are made by parliaments elected by the people.","Voting is compulsory, which shows the importance of taking part."]},
-  {"id":"speech","part":4,"title":"Freedom of speech and association","ar":"حرية التعبير وتكوين الجمعيات","facts":["Express ideas freely, within the law. Peaceful protest is part of democracy.","Never promote violence against any person or group. False allegations and encouraging others to break the law are illegal.","Join or leave any legal group. Nobody can be forced."]},
-  {"id":"religion","part":4,"title":"Freedom of religion","ar":"حرية الدين","facts":["No official religion. Everyone is treated equally whatever their beliefs.","Religious laws have no legal status. Australian law applies to everyone.","Polygamy and forced marriage are against the law.","Religious intolerance is not acceptable."]},
-  {"id":"equal","part":4,"title":"Equality of all people","ar":"المساواة بين الجميع","facts":["Equal rights regardless of gender, sexual orientation, age, disability, religion, race or national or ethnic origin.","Two people can marry each other, including two men or two women.","Women and men have equal access to education, work, voting and service in the Defence Force and police.","Violence against a spouse or partner is a criminal offence. Either spouse can apply for divorce.","A fair go: jobs go to the person with the best skills and experience."]},
-  {"id":"respect","part":4,"title":"Mutual respect and tolerance","ar":"الاحترام المتبادل والتسامح","facts":["Respect the freedom and dignity of others. Violence of any kind, including verbal abuse, is illegal.","The age of sexual consent is 16 or 17 depending on the state or territory.","Listen to other views and disagree peacefully.","Racism has no place in Australia, including online and at sporting events."]},
-  {"id":"community","part":4,"title":"Community and contribution","ar":"المجتمع والمساهمة","facts":["Take part and contribute. Support yourself and your family when you can.","Mateship: help each other in times of need. Volunteering builds belonging.","English is the national language. Applicants must make reasonable efforts to learn it.","Report suspected serious crimes and child abuse. Cyber abuse is not accepted."]},
-  {"id":"loyalty","part":4,"title":"Loyalty to Australia","ar":"الولاء لأستراليا","facts":["At the ceremony you pledge loyalty to Australia and its people.","Dual citizenship is allowed if the other country allows it, but you must follow Australian laws at all times.","Some laws apply overseas too, such as sex with a child under 16.","Do not undermine Australia's interests, for example by sharing official secrets or promoting fear of an ethnic community."]}
+  {
+   "id": "first",
+   "part": 1,
+   "title": "First Peoples",
+   "ar": "السكان الأصليون",
+   "facts": [
+    "Aboriginal and Torres Strait Islander peoples were the first inhabitants and have the oldest continuous cultures in the world.",
+    "Aboriginal peoples arrived between 65,000 and 40,000 years ago, according to the archaeological record.",
+    "Aboriginal people are from mainland Australia and Tasmania. Torres Strait Islander people are from islands between northern Queensland and Papua New Guinea.",
+    "Their connection to the land shows in stories, art and dance.",
+    "They make up about three per cent of the population."
+   ],
+   "guide": [
+    "Aboriginal and Torres Strait Islander peoples are Australia's first inhabitants. Their cultures and traditions are the oldest continuous ones in the world. Aboriginal peoples come from mainland Australia and Tasmania, and Torres Strait Islander people come from the islands between the top of Queensland and Papua New Guinea.",
+    "The archaeological record says Aboriginal peoples arrived between 65,000 and 40,000 years ago, while Aboriginal peoples themselves say their creation stories begin with the start of time. Their connection to the land lives on in stories, art and dance. These cultures are diverse and part of the national identity. Aboriginal and Torres Strait Islander peoples are about three per cent of the population."
+   ],
+   "zh": "原住民",
+   "vi": "Các dân tộc bản địa",
+   "hi": "प्रथम निवासी"
+  },
+  {
+   "id": "settle",
+   "part": 1,
+   "title": "Settlement and the gold rush",
+   "ar": "الاستيطان وحمى الذهب",
+   "facts": [
+    "The First Fleet of 11 convict ships arrived from Great Britain on 26 January 1788.",
+    "Captain Arthur Phillip was the first Governor of New South Wales.",
+    "Convicts were sent because British jails were full.",
+    "Gold was found in New South Wales and Victoria in 1851. Chinese people were the first large group of migrants not from Europe.",
+    "In ten years the population more than doubled."
+   ],
+   "guide": [
+    "European settlement began on 26 January 1788, when the First Fleet of 11 convict ships arrived from Great Britain. British laws were harsh and the jails were full, so the government sent convicts to a new colony, New South Wales. Captain Arthur Phillip was its first Governor.",
+    "The colony survived and grew as more convicts and free settlers arrived, and more colonies were set up. Most early free settlers came from Britain and Ireland, which still shapes Australian culture and politics. In 1851 gold was found in New South Wales and Victoria. People came from all over the world, the Chinese were the first large group of migrants from outside Europe, and the population more than doubled in ten years."
+   ],
+   "zh": "定居与淘金热",
+   "vi": "Định cư và cơn sốt vàng",
+   "hi": "बसावट और गोल्ड रश"
+  },
+  {
+   "id": "nation",
+   "part": 1,
+   "title": "A new nation",
+   "ar": "تأسيس الأمة",
+   "facts": [
+    "The colonies united as the Commonwealth of Australia in 1901. The population was about four million.",
+    "Aboriginal and Torres Strait Islander peoples were counted in population estimates only after the 1967 Referendum.",
+    "A big wave of non-British migration came after the Second World War.",
+    "English is the national language. More than 100 Aboriginal and Torres Strait Islander languages are also valued."
+   ],
+   "guide": [
+    "On 1 January 1901 the separate colonies joined to form the Commonwealth of Australia. The national parliament, government and High Court were set up under the new Constitution. The population was about four million, not counting Aboriginal and Torres Strait Islander peoples, who were only included in official estimates after the 1967 Referendum.",
+    "Migration rose and fell in the first half of the 20th century, with programs to attract British settlers. After World War II many Europeans came, and in recent years migrants and refugees have come from all over the world to join family, start a new life or escape poverty, war and persecution. English is the national language and part of our identity, and more than 100 Aboriginal and Torres Strait Islander languages are valued too."
+   ],
+   "zh": "新国家",
+   "vi": "Một quốc gia mới",
+   "hi": "एक नया राष्ट्र"
+  },
+  {
+   "id": "states",
+   "part": 1,
+   "title": "States, territories and capitals",
+   "ar": "الولايات والأقاليم والعواصم",
+   "facts": [
+    "Six states and two mainland territories. Canberra (ACT) is the capital, between Sydney and Melbourne.",
+    "NSW: Sydney. Vic: Melbourne. Qld: Brisbane. WA: Perth. SA: Adelaide. Tas: Hobart. NT: Darwin.",
+    "Largest state: Western Australia. Second: Queensland. Smallest: Tasmania. Smallest mainland state: Victoria.",
+    "Icons: Opera House and Harbour Bridge (NSW), 12 Apostles (Vic), Great Barrier Reef (Qld), Uluru (NT), Barossa Valley (SA), Cradle Mountain (Tas), Ningaloo and Kimberley (WA)."
+   ],
+   "guide": [
+    "Australia is a federation of six states and two mainland territories, and Canberra is the national capital. The state capitals are Sydney (NSW), Melbourne (Victoria), Brisbane (Queensland), Perth (Western Australia), Adelaide (South Australia) and Hobart (Tasmania). The territory capitals are Canberra (ACT) and Darwin (Northern Territory).",
+    "Remember each place by one fact. New South Wales was the first colony and has the largest city. Victoria is the smallest mainland state. Queensland is the second largest and has the Great Barrier Reef. Western Australia is the largest state. South Australia is known for wine regions. Tasmania is the smallest state, across the Bass Strait. The ACT sits between Sydney and Melbourne, and the Northern Territory is home to Uluru."
+   ],
+   "zh": "州、领地与首府",
+   "vi": "Tiểu bang, vùng lãnh thổ và thủ phủ",
+   "hi": "राज्य, क्षेत्र और राजधानियाँ"
+  },
+  {
+   "id": "traditions",
+   "part": 1,
+   "title": "Welcome and Acknowledgement of Country",
+   "ar": "الترحيب بالأرض والاعتراف بها",
+   "facts": [
+    "A Welcome to Country is performed by an Aboriginal or Torres Strait Islander custodian of the local region, usually first at an event.",
+    "It can be songs, dances, smoking ceremonies or speeches.",
+    "An Acknowledgement of Country can be given by anyone and pays respect to Traditional Custodians and Elders."
+   ],
+   "guide": [
+    "A Welcome to Country is a cultural practice by an Aboriginal or Torres Strait Islander custodian of the local region. It welcomes visitors to their traditional land and was once done to give visitors a safe journey. It can be songs, dances, smoking ceremonies or speeches, and it usually opens an event.",
+    "An Acknowledgement of Country recognises that the gathering is on Aboriginal or Torres Strait Islander land and pays respect to Traditional Custodians, especially Elders past and present. Anyone can give one, and at meetings it is usually the Chair or Master of Ceremonies. Both practices show respect."
+   ],
+   "zh": "欢迎仪式与承认原住民土地",
+   "vi": "Chào đón và Ghi nhận Đất đai",
+   "hi": "स्वागत और भूमि की स्वीकृति"
+  },
+  {
+   "id": "days",
+   "part": 1,
+   "title": "Australia Day and Anzac Day",
+   "ar": "يوم أستراليا ويوم أنزاك",
+   "facts": [
+    "Australia Day is 26 January, the anniversary of the First Fleet arrival. It is a public holiday in every state and territory.",
+    "The Prime Minister announces the Australian of the Year Awards in Canberra.",
+    "Anzac Day is 25 April, named after the Australian and New Zealand Army Corps who landed at Gallipoli in 1915.",
+    "Anzac Day is a solemn day to remember all Australians who served and died."
+   ],
+   "guide": [
+    "Australia Day is on 26 January, the anniversary of the First Fleet's arrival in 1788. It is a public holiday in every state and territory and the biggest annual holiday. People reflect on history and celebrate what every Australian contributes. Citizenship ceremonies are held, and the Prime Minister announces the Australian of the Year Awards in Canberra.",
+    "Anzac Day is on 25 April. It is named after the Australian and New Zealand Army Corps, who landed at Gallipoli in World War I on 25 April 1915. It is a solemn day to remember all Australians who served and died in wars, conflicts and peacekeeping operations, and to honour the courage of servicemen and women."
+   ],
+   "zh": "澳大利亚日与澳新军团日",
+   "vi": "Ngày Úc và Ngày Anzac",
+   "hi": "ऑस्ट्रेलिया दिवस और एंज़ैक दिवस"
+  },
+  {
+   "id": "flags",
+   "part": 1,
+   "title": "Flags",
+   "ar": "الأعلام",
+   "facts": [
+    "National Flag: blue, white and red. Union Jack, Commonwealth Star (7 points: six states and the territories) and the Southern Cross.",
+    "Aboriginal Flag: black (Aboriginal peoples), red (the earth), yellow circle (the sun).",
+    "Torres Strait Islander Flag: green (land), blue (sea), black (people), white headdress and star.",
+    "All three flags are officially recognised."
+   ],
+   "guide": [
+    "The Australian National Flag is blue, white and red. The Union Jack in the top left corner stands for British settlement and the laws and institutions we inherited. Under it is the seven-pointed Commonwealth Star, one point for each of the six states and one for the territories. On the right is the Southern Cross, a group of stars in the southern sky.",
+    "Two other flags are officially recognised. The Aboriginal Flag is black on top for the people, red below for the earth, with a yellow circle for the sun. The Torres Strait Islander Flag has green for the land, blue for the sea and black lines for the people, with a white dancer's headdress and a white star whose points are the island groups. White means peace. Each state and territory has its own flag too."
+   ],
+   "zh": "旗帜",
+   "vi": "Các lá cờ",
+   "hi": "झंडे"
+  },
+  {
+   "id": "symbols",
+   "part": 1,
+   "title": "National symbols",
+   "ar": "الرموز الوطنية",
+   "facts": [
+    "Commonwealth Coat of Arms: shield for the six states, with a kangaroo and an emu.",
+    "National flower: golden wattle. National colours: green and gold. National gemstone: opal.",
+    "National anthem: Advance Australia Fair."
+   ],
+   "guide": [
+    "The Commonwealth Coat of Arms is the official symbol of the Commonwealth. It stands for national unity and marks the authority and property of the Commonwealth. A shield for the six states and federation sits in the middle, held by a kangaroo and an emu. A gold Commonwealth Star is above, and the background is golden wattle.",
+    "The golden wattle is the national flower. It grows mainly in the south-east and flowers golden yellow in spring. Green and gold, the national colours, come from the wattle. The opal is the national gemstone. Advance Australia Fair is the national anthem, sung at citizenship ceremonies and major sporting events."
+   ],
+   "zh": "国家象征",
+   "vi": "Biểu tượng quốc gia",
+   "hi": "राष्ट्रीय प्रतीक"
+  },
+  {
+   "id": "beliefs",
+   "part": 2,
+   "title": "Democratic beliefs",
+   "ar": "المعتقدات الديمقراطية",
+   "facts": [
+    "Australia is a parliamentary democracy. Power comes from the people, who vote for their representatives.",
+    "Rule of Law: everyone is equal under the law, and no person, group or religious rule is above it.",
+    "Change should come by discussion, peaceful persuasion and the democratic process. Violence is rejected.",
+    "Every individual has equal rights and must be treated with dignity and respect."
+   ],
+   "guide": [
+    "Australia is a parliamentary democracy. The government's power comes from the people, who vote for representatives, and those representatives answer to the people through elections. Under the Rule of Law everyone is equal before the law, and no person, group or religious rule is above it. That includes leaders, business people and the police.",
+    "Australians live peacefully and believe change should come through discussion, peaceful persuasion and the democratic process. Violence to change a mind or a law is rejected. Every individual has rights and equality under the law, and everyone should be treated with dignity and respect whatever their race, country of origin, gender, sexual orientation, marital status, age, disability, heritage, culture, politics, wealth or religion."
+   ],
+   "zh": "民主信念",
+   "vi": "Niềm tin dân chủ",
+   "hi": "लोकतांत्रिक विश्वास"
+  },
+  {
+   "id": "freedoms",
+   "part": 2,
+   "title": "Our freedoms",
+   "ar": "حرياتنا",
+   "facts": [
+    "Speech and expression: say, write and create what you think, within the law. Peaceful protest is allowed.",
+    "Religion: no official religion, and a secular government. Where a religious practice conflicts with the law, Australian law prevails.",
+    "Association: join or leave any legal group. Nobody can be forced to join."
+   ],
+   "guide": [
+    "Freedom of speech lets people say and write what they think and discuss ideas, including criticising the government and protesting peacefully. Freedom of expression adds art, film, music and literature. Both must stay within the law, and you must respect other people's freedom too. Freedom of association is the right to join or not join any legal group, such as a party, union or religious or social group. Nobody can be forced to join.",
+    "Australia has no official religion and the government is secular, so it works separately from churches. People may follow any religion or none. Public holidays on Christian days reflect Australia's heritage, but the law treats everyone equally. If a religious practice conflicts with Australian law, the law wins. Protests must be peaceful and must not hurt anyone or damage property."
+   ],
+   "zh": "我们的自由",
+   "vi": "Các quyền tự do của chúng ta",
+   "hi": "हमारी स्वतंत्रताएँ"
+  },
+  {
+   "id": "equality",
+   "part": 2,
+   "title": "Equality and a fair go",
+   "ar": "المساواة والفرصة العادلة",
+   "facts": [
+    "Men and women have equal rights. Discrimination because of gender is against the law.",
+    "A fair go: success should depend on talent, work and effort, not wealth or background.",
+    "There are no formal class distinctions."
+   ],
+   "guide": [
+    "Laws protect people from being treated differently because of gender, race, disability or age. Men and women have equal rights, and it is against the law to discriminate because of gender.",
+    "Australians value equal opportunity, the 'fair go'. What someone achieves should come from their talents, work and effort rather than wealth or background, so there are no formal class distinctions."
+   ],
+   "zh": "平等与公平对待",
+   "vi": "Bình đẳng và sự công bằng",
+   "hi": "समानता और निष्पक्ष अवसर"
+  },
+  {
+   "id": "duties",
+   "part": 2,
+   "title": "Responsibilities of citizens",
+   "ar": "واجبات المواطن",
+   "facts": [
+    "Obey the laws of Australia.",
+    "Vote in federal, state or territory elections and in a referendum (age 18 or over, compulsory).",
+    "Defend Australia should the need arise. Defence Force service itself is voluntary.",
+    "Serve on a jury if called (age 18 or over, on the electoral roll)."
+   ],
+   "guide": [
+    "A citizen must obey the laws of Australia, vote in federal and state or territory elections and in referendums, defend Australia should the need arise, and serve on a jury if called. Laws exist to keep society orderly, free and safe, and they apply to citizens and everyone else in Australia.",
+    "Voting is a responsibility, a right and a privilege for citizens aged 18 or over, and it is compulsory in federal and state or territory elections. Local elections may not be compulsory in some states. A referendum is a vote to change the Constitution. Joining the Defence Force is voluntary, but citizens should be ready to defend the nation. A jury is ordinary citizens on the electoral roll who hear evidence and decide guilty or not guilty. Jury service keeps courts open and fair."
+   ],
+   "zh": "公民的责任",
+   "vi": "Trách nhiệm của công dân",
+   "hi": "नागरिकों की ज़िम्मेदारियाँ"
+  },
+  {
+   "id": "privileges",
+   "part": 2,
+   "title": "Privileges of citizens",
+   "ar": "امتيازات المواطن",
+   "facts": [
+    "Vote in elections and referendums.",
+    "Apply for citizenship by descent for children born overseas.",
+    "Apply for jobs in the Australian Public Service and the Australian Defence Force.",
+    "Seek election to parliament (18 or over, not a dual citizen).",
+    "Apply for an Australian passport and re-enter Australia freely.",
+    "Ask for consular assistance overseas. You must still obey the laws of that country."
+   ],
+   "guide": [
+    "Citizens can vote, apply for a job in the Australian Public Service (for example Services Australia or the ATO) or the Defence Force, seek election to parliament if they are 18 or over and not a dual citizen, and ask for consular help from an Australian official overseas.",
+    "They can also apply for an Australian passport, live freely in Australia and return without a visa, and apply for their children born overseas to become citizens by descent. Overseas, you must still obey the laws of that country. Officials can help with emergencies, emergency passports, and accidents, serious illness or death."
+   ],
+   "zh": "公民的特权",
+   "vi": "Đặc quyền của công dân",
+   "hi": "नागरिकों के विशेषाधिकार"
+  },
+  {
+   "id": "participate",
+   "part": 2,
+   "title": "Taking part and paying tax",
+   "ar": "المشاركة ودفع الضرائب",
+   "facts": [
+    "Join community groups, volunteer and take part in political life.",
+    "Paying tax is required by law. The Australian Taxation Office (ATO) collects it.",
+    "Tax pays for healthcare, education, defence, roads, railways and social security."
+   ],
+   "guide": [
+    "Active citizens shape Australia's future. They can join community groups, volunteer, join arts or cultural groups and take part in political life. Paying tax is required by law and is another way to contribute.",
+    "Tax is paid on money earned from a job, a business or investments, and also on many goods and services. The Australian Taxation Office collects it. State and territory governments and local councils collect taxes too. Taxes pay for government-funded healthcare and education, defence, roads and railways and social security."
+   ],
+   "zh": "参与社会与纳税",
+   "vi": "Tham gia và đóng thuế",
+   "hi": "भागीदारी और कर चुकाना"
+  },
+  {
+   "id": "vote",
+   "part": 3,
+   "title": "Voting",
+   "ar": "التصويت",
+   "facts": [
+    "Citizens aged 18 or over must enrol and vote. Not voting without a good reason can mean a fine.",
+    "The Australian Electoral Commission (AEC) runs federal elections and is independent of government.",
+    "Voting is by secret ballot.",
+    "You can contact your elected representative to raise concerns."
+   ],
+   "guide": [
+    "Citizens aged 18 or over must enrol to vote in federal, state and territory elections and in referendums. If you are not correctly enrolled you cannot vote. Voting is compulsory, and you may be fined if you do not vote without a good reason. Compulsory voting makes sure the people have a say in who governs them.",
+    "The Australian Electoral Commission runs federal elections and referendums and keeps the Commonwealth electoral roll. It is independent, and parties and governments cannot influence it. Voting is by secret ballot, so you are free and safe to vote for any candidate. You can also contact your elected representative about a concern, and they should consider what you suggest."
+   ],
+   "zh": "投票",
+   "vi": "Bỏ phiếu",
+   "hi": "मतदान"
+  },
+  {
+   "id": "federation",
+   "part": 3,
+   "title": "Federation and the Constitution",
+   "ar": "الاتحاد والدستور",
+   "facts": [
+    "Before 1901 there were six separate British colonies. They united on 1 January 1901.",
+    "The Constitution sets out the basic rules of government. It was passed as part of a British Act in 1900.",
+    "It created the Parliament (House of Representatives and Senate) and the High Court.",
+    "Only a referendum can change it, needing a double majority: most voters in most states and most voters nationally. The 1967 Referendum got more than 90 per cent Yes."
+   ],
+   "guide": [
+    "Before 1901 there were six separate British colonies, each with its own constitution and laws. This made trade, transport and law enforcement across borders slow and costly, and defence was weak. A national identity was also forming through sport, songs, poems, stories and art. On 1 January 1901 the colonies united as the Commonwealth of Australia.",
+    "The Australian Constitution is the legal document that sets out the basic rules of government. It was passed as a British Act in 1900 and came into effect on 1 January 1901. It set up the Parliament (House of Representatives and Senate) and the High Court. The people can change it only through a referendum, which needs a double majority: most voters in most states and most voters nationally. In 1967 more than 90 per cent voted Yes so Aboriginal peoples could be counted in the Census."
+   ],
+   "zh": "联邦成立与宪法",
+   "vi": "Liên bang và Hiến pháp",
+   "hi": "संघ का गठन और संविधान"
+  },
+  {
+   "id": "powers",
+   "part": 3,
+   "title": "Separation of powers",
+   "ar": "فصل السلطات",
+   "facts": [
+    "Legislative power (make laws): Parliament.",
+    "Executive power (put laws into practice): the Prime Minister, ministers and the Governor-General.",
+    "Judicial power (interpret and apply laws): judges and courts, independent of parliament and government.",
+    "Dividing power stops one person or group holding it all."
+   ],
+   "guide": [
+    "The Constitution divides government power in three to stop one person or group holding all of it. Legislative power, the power to make laws, belongs to Parliament, whose members are elected. Executive power, the power to put laws into practice, belongs to the Prime Minister, ministers and the Governor-General. Judicial power, the power to interpret and apply the law, belongs to judges.",
+    "Courts and judges are independent of parliament and government. Ministers are in charge of government departments."
+   ],
+   "zh": "三权分立",
+   "vi": "Phân chia quyền lực",
+   "hi": "शक्तियों का पृथक्करण"
+  },
+  {
+   "id": "head",
+   "part": 3,
+   "title": "Head of State and leaders",
+   "ar": "رئيس الدولة والقادة",
+   "facts": [
+    "Head of State: the King of Australia, King Charles III. Australia is a constitutional monarchy. The King has no day-to-day role.",
+    "The Governor-General represents the King, stays neutral, gives Royal Assent, starts the federal election process and is Commander-in-Chief of the Defence Force.",
+    "Prime Minister leads the Australian Government. Premier leads a state. Chief Minister leads a territory. Mayor or Shire President leads local government.",
+    "Each state has a governor. The Northern Territory has an Administrator."
+   ],
+   "guide": [
+    "Australia is a constitutional monarchy. The Head of State is the King of Australia, King Charles III, who acts in line with the Constitution and has no day-to-day role. He appoints the Governor-General, on the advice of the Prime Minister, to represent him. Each state has a governor who does a similar job.",
+    "The Governor-General is neutral and not part of the government. Their role includes signing Bills into law (Royal Assent), ceremonial duties, approving the government, ministers and federal judges, starting a federal election and being Commander-in-Chief of the Defence Force. They also hold reserve powers for special circumstances. The leader of the Australian Government is the Prime Minister, a state is led by a Premier, a territory by a Chief Minister, and a local government by a Mayor or Shire President."
+   ],
+   "zh": "国家元首与领导人",
+   "vi": "Nguyên thủ quốc gia và các nhà lãnh đạo",
+   "hi": "राष्ट्राध्यक्ष और नेता"
+  },
+  {
+   "id": "parliament",
+   "part": 3,
+   "title": "Parliament and the levels of government",
+   "ar": "البرلمان ومستويات الحكم",
+   "facts": [
+    "House of Representatives (Lower House, People's House): over 150 members. Seats depend on population.",
+    "Senate (Upper House, States' House): 76 senators. 12 for each state and 2 each for the ACT and NT.",
+    "States have rights recognised by the Constitution. Territory laws can be altered by the Australian Government."
+   ],
+   "guide": [
+    "The Australian Government, also called the Federal or Commonwealth Government, is made up of the members of Parliament's two Houses. The House of Representatives (the Lower House or People's House) has over 150 members, shared among states and territories by population. The Senate (the Upper House, House of Review or States' House) has 76 senators: 12 for each state and two each for the ACT and Northern Territory.",
+    "Both Houses debate and vote on new laws and discuss national matters. Each state has its own parliament and constitution, led by a Premier, with a Governor representing the King. The Northern Territory has an Administrator appointed by the Governor-General. States have rights recognised by the Constitution and territories do not, so the Australian Government can change or revoke a territory's laws. Local governments (cities, shires, towns, municipalities) elect councillors."
+   ],
+   "zh": "议会与各级政府",
+   "vi": "Quốc hội và các cấp chính quyền",
+   "hi": "संसद और सरकार के स्तर"
+  },
+  {
+   "id": "levels",
+   "part": 3,
+   "title": "What each level of government does",
+   "ar": "ما يفعله كل مستوى حكومي",
+   "facts": [
+    "Australian Government: taxation, defence, immigration and citizenship, foreign affairs, social security, trade, postal services, airports.",
+    "State and territory governments: hospitals, schools, roads and railways, police and ambulance, public transport, forestry.",
+    "Local governments: local roads, parks, rubbish collection, libraries, building permits, animal control."
+   ],
+   "guide": [
+    "The Australian Government handles taxation, the national economy, immigration and citizenship, employment help, post and communications, social security, defence, trade and commerce, airports and air safety, and foreign affairs.",
+    "State and territory governments look after hospitals and health, schools, roads and railways, forestry, police and ambulance services and public transport. Local governments (and the ACT Government) look after local roads, footpaths, parks, pools, libraries and halls, rubbish, building permits, noise and animal control, food inspection and local environment issues."
+   ],
+   "zh": "各级政府的职责",
+   "vi": "Mỗi cấp chính quyền làm gì",
+   "hi": "सरकार का हर स्तर क्या करता है"
+  },
+  {
+   "id": "parties",
+   "part": 3,
+   "title": "Political parties and forming government",
+   "ar": "الأحزاب السياسية وتشكيل الحكومة",
+   "facts": [
+    "Main parties: Liberal, Australian Labor Party, Nationals, Australian Greens. Independents belong to no party.",
+    "The party or coalition with the majority in the House of Representatives forms government. Its leader is the Prime Minister.",
+    "The second largest group is the Opposition.",
+    "Ministers lead portfolios. The most important make up the Cabinet."
+   ],
+   "guide": [
+    "A political party is a group with similar ideas about how to govern, working to turn them into laws. The main parties are the Liberal Party, the Australian Labor Party, the Nationals and the Australian Greens. Members who belong to no party are independents. People are free to join a party.",
+    "After a federal election the party or coalition with most members in the House of Representatives forms government, and its leader is Prime Minister. The party or coalition with the second most members is the Opposition, led by the Leader of the Opposition. The Prime Minister recommends ministers, each with a portfolio, and the Governor-General approves them. Ministers with the most important portfolios form the Cabinet, the key decision-making body."
+   ],
+   "zh": "政党与组建政府",
+   "vi": "Các đảng chính trị và thành lập chính phủ",
+   "hi": "राजनीतिक दल और सरकार बनाना"
+  },
+  {
+   "id": "laws",
+   "part": 3,
+   "title": "How laws are made",
+   "ar": "كيف تُسن القوانين",
+   "facts": [
+    "A proposal for a new or changed law is called a Bill.",
+    "Both Houses debate and vote. If the majority in each agrees, it goes to the Governor-General.",
+    "The Governor-General signs it: Royal Assent. Then it is law."
+   ],
+   "guide": [
+    "A proposal for a new or changed law is called a Bill. The House of Representatives and the Senate each consider, debate and vote on it. If a majority in each House agrees, it goes to the Governor-General, who signs it so that it becomes law. This signing is called Royal Assent.",
+    "State and territory parliaments make their own laws in a similar way."
+   ],
+   "zh": "法律如何制定",
+   "vi": "Luật được ban hành thế nào",
+   "hi": "कानून कैसे बनते हैं"
+  },
+  {
+   "id": "enforce",
+   "part": 3,
+   "title": "Courts, juries and police",
+   "ar": "المحاكم والمحلفون والشرطة",
+   "facts": [
+    "Courts are independent and decide only on the evidence. Judges cannot lose their jobs for unwelcome decisions.",
+    "People are innocent until found guilty. Everyone has the right to a lawyer.",
+    "A jury of ordinary citizens decides guilty or not guilty. The judge decides the penalty.",
+    "Police keep peace and order and are independent of government. The Australian Federal Police handle federal crimes. Bribing police, even offering, is a crime."
+   ],
+   "guide": [
+    "Courts are independent and decide, using only the evidence before them, whether someone broke the law and what the penalty is. The judge or magistrate is the highest authority in court and nobody can tell them what to decide. They are appointed by the government but cannot lose their jobs because of their decisions. People are innocent until found guilty, and everyone can have a lawyer.",
+    "A jury is a group of ordinary citizens chosen at random who decide whether someone is guilty. The judge explains the law and, in a criminal trial, sets the penalty. The police keep peace and order, protect life and property and are independent of the government. They arrest suspects, but the court decides guilt. States and the NT have their own police, and the Australian Federal Police handle federal crimes and policing in the ACT. Offering a bribe to a police officer is a crime."
+   ],
+   "zh": "法院、陪审团与警察",
+   "vi": "Tòa án, bồi thẩm đoàn và cảnh sát",
+   "hi": "अदालतें, जूरी और पुलिस"
+  },
+  {
+   "id": "crime",
+   "part": 3,
+   "title": "Crimes and road rules",
+   "ar": "الجرائم وقواعد السير",
+   "facts": [
+    "Not knowing the law is no excuse.",
+    "Serious crimes include murder, assault, armed robbery, fraud, dangerous driving, illegal drugs and sex with a child under the age of consent.",
+    "Domestic and family violence is against the law. In danger? Contact the police.",
+    "Traffic rules are set by states and territories: seatbelts for everyone, approved car seats for children, no hand-held phones, no drink or drug driving."
+   ],
+   "guide": [
+    "Not knowing a law is no excuse. Serious crimes include murder, assault, sexual assault, violence, armed robbery or theft, sexual relations with a person below the age of consent, dangerous driving, possessing illegal drugs and fraud. Domestic and family violence, including threats and controlling behaviour, is against the law. Contact the police if someone is in danger.",
+    "States and territories control road rules. To drive you need a local licence and a registered car. Everyone in a car must wear a seatbelt, and babies and young children need an approved car seat. It is illegal to drive after taking drugs, above the blood alcohol limit, or while using a hand-held mobile device."
+   ],
+   "zh": "犯罪与道路规则",
+   "vi": "Tội phạm và luật giao thông",
+   "hi": "अपराध और सड़क नियम"
+  },
+  {
+   "id": "rule",
+   "part": 4,
+   "title": "Commitment to the Rule of Law",
+   "ar": "الالتزام بسيادة القانون",
+   "facts": [
+    "All Australians are equal in relation to the law and no one is above it.",
+    "You should obey the law even if no one is watching.",
+    "Laws apply to everyone, whatever their background or culture.",
+    "Support the lawful actions of the police and obey lawful requests."
+   ],
+   "guide": [
+    "Under the Rule of Law all Australians are protected by the law and equal in relation to it. No person or group is above the law. Everybody should obey it at all times, even when nobody is watching, or face penalties.",
+    "Laws keep society peaceful and orderly. They apply to everyone in Australia regardless of background or culture."
+   ],
+   "zh": "坚守法治",
+   "vi": "Cam kết tôn trọng pháp quyền",
+   "hi": "कानून के शासन के प्रति प्रतिबद्धता"
+  },
+  {
+   "id": "democracy",
+   "part": 4,
+   "title": "Parliamentary democracy",
+   "ar": "الديمقراطية البرلمانية",
+   "facts": [
+    "Laws are made by parliaments elected by the people.",
+    "Voting is compulsory, which shows the importance of taking part."
+   ],
+   "guide": [
+    "Australia is a parliamentary democracy. Parliaments elected by the people decide the laws, so citizens take part in how the country is governed. The government's power comes from the people, who vote to choose representatives.",
+    "Voting is compulsory, which shows how important it is to take part in elections."
+   ],
+   "zh": "议会民主制",
+   "vi": "Nền dân chủ nghị viện",
+   "hi": "संसदीय लोकतंत्र"
+  },
+  {
+   "id": "speech",
+   "part": 4,
+   "title": "Freedom of speech and association",
+   "ar": "حرية التعبير وتكوين الجمعيات",
+   "facts": [
+    "Express ideas freely, within the law. Peaceful protest is part of democracy.",
+    "Never promote violence against any person or group. False allegations and encouraging others to break the law are illegal.",
+    "Join or leave any legal group. Nobody can be forced."
+   ],
+   "guide": [
+    "People should be free to express ideas within the law, to meet in public or private for social or political discussion, and to say and write what they think. Newspapers, television and radio have the same freedom. Peaceful protest is an essential part of democracy. Promoting violence against a person or group is never acceptable, and false allegations or encouraging others to break the law are illegal.",
+    "In Australia people are free to join or leave any legal group voluntarily, such as a party, union or religious, cultural or social group. Nobody can be forced to join or leave. People can gather to protest, but protests must be lawful, peaceful and cause no injury or damage."
+   ],
+   "zh": "言论与结社自由",
+   "vi": "Tự do ngôn luận và lập hội",
+   "hi": "अभिव्यक्ति और संगठन की स्वतंत्रता"
+  },
+  {
+   "id": "religion",
+   "part": 4,
+   "title": "Freedom of religion",
+   "ar": "حرية الدين",
+   "facts": [
+    "No official religion. Everyone is treated equally whatever their beliefs.",
+    "Religious laws have no legal status. Australian law applies to everyone.",
+    "Polygamy and forced marriage are against the law.",
+    "Religious intolerance is not acceptable."
+   ],
+   "guide": [
+    "Australia has no official national religion and people may follow any religion they choose. The government treats everyone equally whatever their religion or beliefs, but religious practices must not break Australian law. Religious laws have no legal status.",
+    "Polygamy (being married to more than one person at once) and forced marriage are against the law and can mean severe penalties, including prison. Religious intolerance is not acceptable. Everyone should have equal opportunity to pursue their goals whatever their ethnicity or religion, as long as they obey the law."
+   ],
+   "zh": "宗教自由",
+   "vi": "Tự do tôn giáo",
+   "hi": "धर्म की स्वतंत्रता"
+  },
+  {
+   "id": "equal",
+   "part": 4,
+   "title": "Equality of all people",
+   "ar": "المساواة بين الجميع",
+   "facts": [
+    "Equal rights regardless of gender, sexual orientation, age, disability, religion, race or national or ethnic origin.",
+    "Two people can marry each other, including two men or two women.",
+    "Women and men have equal access to education, work, voting and service in the Defence Force and police.",
+    "Violence against a spouse or partner is a criminal offence. Either spouse can apply for divorce.",
+    "A fair go: jobs go to the person with the best skills and experience."
+   ],
+   "guide": [
+    "Australian society values equal rights for all people regardless of gender, sexual orientation, age, disability, religion, race, or national or ethnic origin. Laws stop people being treated differently, so Buddhists and people of all faiths are treated the same as Christians, and two people can marry each other, including two men or two women.",
+    "Men and women have equal rights, equal access to education and work, and can vote, stand for parliament and join the Defence Force and police. They have the right to make their own choices about marriage and religion and are protected from violence and intimidation. Violence against a partner is a criminal offence, and either spouse can apply for a divorce. A fair go means everyone gets an equal chance, and jobs go to the person with the best skills and experience."
+   ],
+   "zh": "人人平等",
+   "vi": "Mọi người đều bình đẳng",
+   "hi": "सभी लोगों की समानता"
+  },
+  {
+   "id": "respect",
+   "part": 4,
+   "title": "Mutual respect and tolerance",
+   "ar": "الاحترام المتبادل والتسامح",
+   "facts": [
+    "Respect the freedom and dignity of others. Violence of any kind, including verbal abuse, is illegal.",
+    "The age of sexual consent is 16 or 17 depending on the state or territory.",
+    "Listen to other views and disagree peacefully.",
+    "Racism has no place in Australia, including online and at sporting events."
+   ],
+   "guide": [
+    "People must respect the freedom, dignity, opinions and choices of others. Violence of any kind, including verbal and physical abuse, is illegal. Australians believe in peaceful disagreement and the right to be safe from violence and intimidation. The age of sexual consent is 16 or 17 depending on the state or territory.",
+    "The lawful actions of the police should be supported and you should obey their lawful requests. Mutual respect and tolerance means listening to others and respecting their views even when they differ from yours. Racism has no place in Australia, including racially offensive material online and racially abusive comments in public or at sport."
+   ],
+   "zh": "相互尊重与包容",
+   "vi": "Tôn trọng và khoan dung lẫn nhau",
+   "hi": "आपसी सम्मान और सहिष्णुता"
+  },
+  {
+   "id": "community",
+   "part": 4,
+   "title": "Community and contribution",
+   "ar": "المجتمع والمساهمة",
+   "facts": [
+    "Take part and contribute. Support yourself and your family when you can.",
+    "Mateship: help each other in times of need. Volunteering builds belonging.",
+    "English is the national language. Applicants must make reasonable efforts to learn it.",
+    "Report suspected serious crimes and child abuse. Cyber abuse is not accepted."
+   ],
+   "guide": [
+    "Citizenship is a chance to take part in the nation's life and make a contribution, and everyone should try to support themselves and their families when able. Mateship means helping each other in need, for example taking a meal to an elderly neighbour, driving a friend to an appointment or visiting someone who is sick or lonely. Volunteering is a great way to share skills and feel you belong.",
+    "English is the national language and a unifying element of society, and helps with education, work and community life. Citizenship applicants must undertake to make reasonable efforts to learn it if it is not their native language. Everyone helps keep society safe by reporting a suspected serious crime to authorities as soon as possible and reporting child abuse to the police. Cyber abuse, such as sharing sexual images without consent, online stalking or racist abuse, is not accepted and is often illegal."
+   ],
+   "zh": "社区与贡献",
+   "vi": "Cộng đồng và đóng góp",
+   "hi": "समुदाय और योगदान"
+  },
+  {
+   "id": "loyalty",
+   "part": 4,
+   "title": "Loyalty to Australia",
+   "ar": "الولاء لأستراليا",
+   "facts": [
+    "At the ceremony you pledge loyalty to Australia and its people.",
+    "Dual citizenship is allowed if the other country allows it, but you must follow Australian laws at all times.",
+    "Some laws apply overseas too, such as sex with a child under 16.",
+    "Do not undermine Australia's interests, for example by sharing official secrets or promoting fear of an ethnic community."
+   ],
+   "guide": [
+    "In the pledge, citizens promise loyalty to Australia and its people. Citizens may also hold another citizenship if that country's laws allow (dual or multiple citizenship), but they must follow all Australian laws at all times. Some laws also apply overseas, such as the ban on sexual activity with a child under 16.",
+    "Our society rests on shared obligations not to undermine Australia's interests and security, for example by sharing official government secrets on social media or by promoting distrust and fear of an ethnic community. Communities come together in crisis. In the 2019-20 bushfires, Chinese, Vietnamese and Cambodian communities in Victoria raised donations and Sikh communities sent thousands of bottles of water to Queensland. Citizenship is our common bond."
+   ],
+   "zh": "忠于澳大利亚",
+   "vi": "Lòng trung thành với nước Úc",
+   "hi": "ऑस्ट्रेलिया के प्रति निष्ठा"
+  }
  ]
 }

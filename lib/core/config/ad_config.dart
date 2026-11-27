@@ -1,11 +1,16 @@
-/// Ad unit hooks. Real IDs are filled in when AdMob is configured.
+/// Ad unit hooks. Real ids are passed at build time, so none live in the repo:
+/// --dart-define=ADMOB_BANNER_ANDROID=... --dart-define=ADMOB_BANNER_IOS=...
+/// The AdMob app ids must also be added to AndroidManifest.xml and Info.plist
+/// when ads are switched on. Until then no ad SDK code runs.
 class AdConfig {
-  static const String admobAppIdAndroid = '';
-  static const String admobAppIdIos = '';
-  static const String bannerAndroid = '';
-  static const String bannerIos = '';
-  static const String interstitialAndroid = '';
-  static const String interstitialIos = '';
+  static const String bannerAndroid = String.fromEnvironment('ADMOB_BANNER_ANDROID');
+  static const String bannerIos = String.fromEnvironment('ADMOB_BANNER_IOS');
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
+
+  static const String interstitialAndroid = String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
+  static const String interstitialIos = String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
+
+  static String bannerUnit(bool isIos) => isIos ? bannerIos : bannerAndroid;
+  static String interstitialUnit(bool isIos) => isIos ? interstitialIos : interstitialAndroid;
 }

@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/widgets/common.dart';
 import '../../core/store/app_store.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/theme/app_theme.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
@@ -17,6 +19,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final _ctl = PageController();
   int _page = 0;
   DateTime? _date;
+  String _goal = '';
 
   @override
   void dispose() {
@@ -36,8 +39,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   void _finish() {
-    ref.read(appProvider.notifier).finishOnboarding(testDate: _date);
-    context.go('/home');
+    ref.read(appProvider.notifier).finishOnboarding(testDate: _date, goal: _goal);
+    final router = GoRouter.of(context);
+    router.go('/home');
+    // Full-screen paywall with a visible close button, once, after the value screens.
+    WidgetsBinding.instance.addPostFrameCallback((_) => PaywallTrigger.maybe(ref, router));
   }
 
   @override
@@ -50,7 +56,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       (Icons.shield, l('onb_2_t'), l('onb_2_b')),
       (Icons.timer, l('onb_3_t'), l('onb_3_b')),
     ];
-    final last = _page == pages.length;
+    final last = _page == pages.length + 1;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -60,16 +66,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(l('onb_title'), style: Theme.of(context).textTheme.titleMedium),
-                  SegmentedButton<String>(
-                    showSelectedIcon: false,
-                    segments: const [
-                      ButtonSegment(value: 'en', label: Text('EN')),
-                      ButtonSegment(value: 'ar', label: Text('عربي')),
-                    ],
-                    selected: {s.langCode},
-                    onSelectionChanged: (v) => ref.read(appProvider.notifier).setLang(v.first),
-                  ),
+                  Expanded(child: Text(l('onb_title'), style: Theme.of(context).textTheme.titleMedium)),
+                  LanguageMenu(code: s.langCode, onChanged: ref.read(appProvider.notifier).setLang),
                 ],
               ),
               Expanded(
@@ -96,6 +94,22 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        Text(l('onb_goal_q'), textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+                        const SizedBox(height: 20),
+                        for (final g in const ['first', 'refresh', 'learn'])
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: ChoiceChip(
+                              label: Text(l('goal_$g')),
+                              selected: _goal == g,
+                              onSelected: (_) => setState(() => _goal = g),
+                            ),
+                          ),
+                      ],
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
                         Icon(Icons.event, size: 64, color: AppColors.brand(context)),
                         const SizedBox(height: 20),
                         Text(l('onb_date_q'), textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
@@ -113,7 +127,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  for (var i = 0; i <= pages.length; i++)
+                  for (var i = 0; i <= pages.length + 1; i++)
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       margin: const EdgeInsets.all(4),

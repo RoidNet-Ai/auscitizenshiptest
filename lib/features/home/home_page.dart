@@ -14,20 +14,25 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
+    final lang = L.code(context);
     final s = ref.watch(appProvider);
     final content = ref.watch(contentProvider).value;
     if (content == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     final now = ref.read(clockProvider)();
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
-    final total = content.questions.length;
-    final mastery = s.masteredCount / total;
+    final total = content.standard.length;
+    final mastered = s.masteredIn(content.standard);
+    final mastery = mastered / total;
+    final nextChapter = content.topics.where((tp) => !s.guideRead.contains(tp.id)).firstOrNull;
     final passes = s.mocks.where((m) => m.passed).length;
     final days = s.testDate == null
         ? null
         : DateTime(s.testDate!.year, s.testDate!.month, s.testDate!.day)
             .difference(DateTime(now.year, now.month, now.day))
             .inDays;
+    final left = total - mastered;
+    final perDay = days != null && days > 0 && left > 0 ? (left / days).ceil() : null;
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -48,7 +53,7 @@ class HomePage extends ConsumerWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      l('mastered_of', {'a': s.masteredCount, 'b': total}),
+                      l('mastered_of', {'a': mastered, 'b': total}),
                       style: t.titleMedium?.copyWith(color: Colors.white),
                     ),
                     const SizedBox(height: 16),
@@ -65,8 +70,12 @@ class HomePage extends ConsumerWidget {
                       Text(
                         days <= 0 ? l('test_today') : l('days_to_test', {'n': days}),
                         style: t.titleSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
-                      )
-                    else
+                      ),
+                    if (perDay != null) ...[
+                      const SizedBox(height: 4),
+                      Text(l('plan_line', {'n': perDay}), style: t.bodySmall?.copyWith(color: Colors.white70)),
+                    ],
+                    if (days == null)
                       TextButton.icon(
                         onPressed: () async {
                           final d = await showDatePicker(
@@ -86,6 +95,17 @@ class HomePage extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             _GateCard(streak: s.gateStreak),
+            const SizedBox(height: 12),
+            ActionTile(
+              icon: Icons.menu_book,
+              title: l('guide_title'),
+              subtitle: nextChapter == null
+                  ? l('guide_done')
+                  : '${l('guide_sub', {'a': s.guideRead.length, 'b': content.topics.length})}  ·  ${nextChapter.titleIn(lang)}',
+              onTap: () => context.push('/topic/${(nextChapter ?? content.topics.first).id}'),
+            ),
+            const SizedBox(height: 12),
+            _DailyCard(done: s.dailyDoneDay == AppState.dayKey(now), answered: s.answeredOn(now), goal: s.dailyGoal),
             const SizedBox(height: 20),
             for (final p in content.parts) ...[
               _PartStation(part: p, content: content, state: s),
@@ -194,7 +214,7 @@ class _PartStation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final lang = L.code(context);
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
     final qs = content.forPart(part.id);
@@ -217,7 +237,7 @@ class _PartStation extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(ar ? part.titleAr : part.title, style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(part.titleIn(lang), style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 6),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
@@ -233,6 +253,57 @@ class _PartStation extends StatelessWidget {
                       l('part_progress', {'a': done, 'b': qs.length}),
                       style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                     ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DailyCard extends StatelessWidget {
+  const _DailyCard({required this.done, required this.answered, required this.goal});
+
+  final bool done;
+  final int answered;
+  final int goal;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Theme.of(context).textTheme;
+    final p = (answered / goal).clamp(0.0, 1.0);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: done ? null : () => context.push('/quiz/daily'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 56,
+                height: 56,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    CircularProgressIndicator(value: p, strokeWidth: 6, strokeCap: StrokeCap.round),
+                    Icon(p >= 1 ? Icons.check : Icons.flag_outlined),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l('daily_q'), style: t.titleMedium),
+                    Text(done ? l('daily_done') : l('daily_q_sub'), style: t.bodyMedium),
+                    const SizedBox(height: 4),
+                    Text(l('goal_today', {'a': answered, 'g': goal}), style: t.labelLarge),
                   ],
                 ),
               ),

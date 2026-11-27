@@ -17,7 +17,7 @@ double ratio(Color a, Color b) {
 void main() {
   for (final b in Brightness.values) {
     test('WCAG AA text pairs in $b', () {
-      final cs = AppTheme.build(b, arabic: false).colorScheme;
+      final cs = AppTheme.build(b, lang: 'en').colorScheme;
       final pairs = <String, (Color, Color)>{
         'body': (cs.onSurface, cs.surface),
         'body on card': (cs.onSurface, cs.surfaceContainerLow),

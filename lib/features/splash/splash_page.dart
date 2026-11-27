@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
@@ -22,6 +23,8 @@ class _SplashPageState extends ConsumerState<SplashPage> {
 
   Future<void> _go() async {
     await ref.read(contentProvider.future);
+    // Load store offerings so the first paywall can show real prices; never block for long.
+    await ref.read(proProvider.notifier).start().timeout(const Duration(seconds: 3), onTimeout: () {});
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
     context.go(ref.read(appProvider).onboarded ? '/home' : '/onboarding');

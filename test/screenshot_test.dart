@@ -1,9 +1,14 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:aus_citizenship_test/app.dart';
+import 'package:aus_citizenship_test/core/engine/quiz_engine.dart';
+import 'package:aus_citizenship_test/core/l10n/strings.dart';
+import 'package:aus_citizenship_test/core/theme/app_theme.dart';
+import 'package:aus_citizenship_test/features/exam/exam_page.dart';
 import 'package:aus_citizenship_test/core/store/app_store.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -26,6 +31,14 @@ Future<void> _loadFonts() async {
     al.addFont(Future.value(ByteData.sublistView(b)));
   }
   await al.load();
+  for (final (family, path) in [
+    ('FallbackZh', '/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf'),
+    ('FallbackHi', '/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf'),
+  ]) {
+    final b = await File(path).readAsBytes();
+    await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(b)))).load();
+  }
+  AppTheme.fontFallback = const ['FallbackZh', 'FallbackHi'];
   final icons = await File('test/fonts/MaterialIcons-Regular.otf').readAsBytes();
   await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons)))).load();
 }
@@ -63,6 +76,8 @@ String _seed(String lang) {
     ],
     'gate': [false, true, true],
     'days': days,
+    'dg': 10,
+    'dc': {_now.toIso8601String().substring(0, 10): 7},
   });
 }
 
@@ -123,8 +138,7 @@ Future<void> _tapText(WidgetTester tester, String text) async {
 }
 
 Future<void> _shoot(WidgetTester tester, String lang) async {
-  final ar = lang == 'ar';
-  final sfx = ar ? '_ar' : '';
+  final sfx = lang == 'en' ? '' : '_$lang';
   _go(tester, '/home');
   await _settle(tester);
   await _save(tester, 'home$sfx');
@@ -136,14 +150,49 @@ Future<void> _shoot(WidgetTester tester, String lang) async {
   _go(tester, '/gate');
   await _settle(tester);
   await _tapText(tester, 'A');
-  await _tapText(tester, ar ? 'تحقق' : 'Check');
+  await _tapText(tester, L.forCode(lang)('check'));
   await _save(tester, 'gate$sfx');
 
   _go(tester, '/exam');
   await _settle(tester);
-  await _tapText(tester, ar ? 'ابدأ' : 'Begin');
+  await _tapText(tester, L.forCode(lang)('begin'));
   await _tapText(tester, 'B');
   await _save(tester, 'exam$sfx');
+
+  final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+  final content = container.read(contentProvider).value!;
+  final items = QuizEngine.mockTest(content, Random(7));
+  // 16 of 20 right, but one of the five values questions missed: not passed.
+  var valuesMissed = false;
+  var othersMissed = 0;
+  final answers = <int?>[];
+  for (final it in items) {
+    var miss = false;
+    if (it.question.isValues && !valuesMissed) {
+      valuesMissed = true;
+      miss = true;
+    } else if (!it.question.isValues && othersMissed < 3) {
+      othersMissed++;
+      miss = true;
+    }
+    answers.add(miss ? (it.correctIndex + 1) % 4 : it.correctIndex);
+  }
+  final verdict = QuizEngine.grade(items, answers);
+  unawaited(Navigator.of(tester.element(find.byType(Scaffold).first), rootNavigator: true).push(
+    MaterialPageRoute<void>(
+      builder: (_) => ExamResultsView(
+        verdict: verdict,
+        items: items,
+        answers: answers,
+        onRetry: () {},
+        onDone: () {},
+      ),
+    ),
+  ));
+  await _settle(tester);
+  await _save(tester, 'result$sfx');
+  Navigator.of(tester.element(find.byType(Scaffold).last), rootNavigator: true).pop();
+  await _settle(tester);
 
   _go(tester, '/progress');
   await _settle(tester);
@@ -174,7 +223,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(_loadFonts);
 
-  for (final lang in ['en', 'ar']) {
+  for (final (lang, _) in L.languages) {
     testWidgets('store screenshots $lang', tags: ['screenshots'], (tester) async {
       await _pump(tester, lang);
       await _shoot(tester, lang);

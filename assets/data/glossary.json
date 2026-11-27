@@ -1,49 +1,378 @@
 [
-{"t":"Aboriginal and Torres Strait Islander peoples","ar":"السكان الأصليون وسكان جزر مضيق توريس","d":"The original inhabitants of the land in Australia."},
-{"t":"Acknowledgement of Country","ar":"الاعتراف بالأرض","d":"Words that anyone can say to recognise Traditional Custodians and pay respect to Elders past and present."},
-{"t":"Anzac","ar":"أنزاك","d":"The Australian and New Zealand Army Corps. Anzac Day on 25 April remembers those who served and died."},
-{"t":"Australian Public Service","ar":"الخدمة العامة الأسترالية","d":"Government departments and the people who work in them."},
-{"t":"Bill","ar":"مشروع قانون","d":"A proposal for a new law or a change to an existing law."},
-{"t":"Cabinet","ar":"مجلس الوزراء","d":"The key decision making body of government, made up of the ministers with the most important portfolios."},
-{"t":"civil unrest","ar":"اضطرابات مدنية","d":"Large demonstrations or riots, usually against a government decision."},
-{"t":"coalition","ar":"ائتلاف","d":"Two or more political parties joining together, usually to form a government or opposition."},
-{"t":"constitutional monarchy","ar":"ملكية دستورية","d":"A country where a king or queen is head of state but their powers are limited by the Constitution."},
-{"t":"Constitution","ar":"الدستور","d":"The supreme law of Australia. The government must follow it."},
-{"t":"court","ar":"محكمة","d":"A place where a judge or magistrate hears legal cases."},
-{"t":"cyber abuse","ar":"الإساءة عبر الإنترنت","d":"Using technology to threaten, scare, harass or humiliate someone."},
-{"t":"democracy","ar":"ديمقراطية","d":"Government by the people through elected representatives."},
-{"t":"domestic and family violence","ar":"العنف الأسري","d":"Behaviour or threats that aim to control a partner by causing fear. It is against the law."},
-{"t":"election","ar":"انتخابات","d":"When citizens choose people to represent them in parliament."},
-{"t":"electoral roll","ar":"سجل الناخبين","d":"The list of people enrolled to vote."},
-{"t":"electorate","ar":"دائرة انتخابية","d":"A district of voters who elect a member of the House of Representatives."},
-{"t":"equality","ar":"مساواة","d":"The same status for everyone."},
-{"t":"executive power","ar":"السلطة التنفيذية","d":"The power to put laws into practice."},
-{"t":"fair go","ar":"فرصة عادلة","d":"Everyone gets an equal opportunity to succeed, whatever their background."},
-{"t":"federation","ar":"اتحاد فيدرالي","d":"Colonies uniting into one nation while keeping some powers. It happened in 1901."},
-{"t":"First Fleet","ar":"الأسطول الأول","d":"The 11 ships that brought convicts from Britain to New South Wales in 1788."},
-{"t":"forced marriage","ar":"زواج قسري","d":"A marriage where one or both people did not freely choose. It is against the law."},
-{"t":"integration","ar":"الاندماج","d":"Adapting so that migrants can take part in and contribute to their new society."},
-{"t":"judicial power","ar":"السلطة القضائية","d":"The power to interpret and apply the law."},
-{"t":"legislative power","ar":"السلطة التشريعية","d":"The power to make and change laws."},
-{"t":"liberties","ar":"الحريات","d":"Personal freedom and independence."},
-{"t":"magistrate","ar":"قاضٍ في محكمة أدنى","d":"A judge of a lower court."},
-{"t":"mateship","ar":"روح الزمالة","d":"Helping and receiving help from others, especially in hard times."},
-{"t":"parliamentary democracy","ar":"ديمقراطية برلمانية","d":"A system where citizens regularly elect representatives to parliament."},
-{"t":"political party","ar":"حزب سياسي","d":"A group of people with similar ideas about how a country should be governed."},
-{"t":"portfolio","ar":"حقيبة وزارية","d":"The area of government a minister is responsible for."},
-{"t":"racism","ar":"عنصرية","d":"Prejudice, discrimination or hatred toward someone because of their race, colour, or national or ethnic origin."},
-{"t":"referendum","ar":"استفتاء","d":"A vote by all voters on a proposed change to the Constitution."},
-{"t":"representative","ar":"ممثل","d":"A person who acts or speaks for others."},
-{"t":"Royal Assent","ar":"الموافقة الملكية","d":"The Governor-General signing a Bill so it becomes law."},
-{"t":"Rule of Law","ar":"سيادة القانون","d":"Everyone, including the government, is bound by the law."},
-{"t":"secret ballot","ar":"اقتراع سري","d":"Voting in private so no one can pressure you."},
-{"t":"secular","ar":"علماني","d":"Separate from religion. The government has no official religion."},
-{"t":"self-sufficient","ar":"مكتفٍ ذاتيًا","d":"Able to provide for your own needs."},
-{"t":"Senate","ar":"مجلس الشيوخ","d":"The Upper House of the Australian Parliament, with 76 senators."},
-{"t":"Services Australia","ar":"خدمات أستراليا","d":"The agency that delivers Medicare, Centrelink and Child Support."},
-{"t":"shire","ar":"مقاطعة محلية","d":"A local government area."},
-{"t":"social security","ar":"الضمان الاجتماعي","d":"Government pensions and benefits for people who need help, such as the unemployed or elderly."},
-{"t":"values","ar":"قيم","d":"The principles that help people decide what is right and wrong."},
-{"t":"volunteer","ar":"متطوع","d":"A person who gives their time without being paid."},
-{"t":"Welcome to Country","ar":"الترحيب بالأرض","d":"A ceremony by an Aboriginal or Torres Strait Islander custodian welcoming visitors to their traditional land."}
+ {
+  "t": "Aboriginal and Torres Strait Islander peoples",
+  "ar": "السكان الأصليون وسكان جزر مضيق توريس",
+  "d": "The original inhabitants of the land in Australia.",
+  "zh": "原住民和托雷斯海峡岛民",
+  "vi": "Người Thổ dân và dân đảo Torres Strait",
+  "hi": "आदिवासी और टोरेस स्ट्रेट आइलैंडर लोग"
+ },
+ {
+  "t": "Acknowledgement of Country",
+  "ar": "الاعتراف بالأرض",
+  "d": "Words that anyone can say to recognise Traditional Custodians and pay respect to Elders past and present.",
+  "zh": "承认原住民土地仪式",
+  "vi": "Lời Ghi nhận Đất đai",
+  "hi": "भूमि की स्वीकृति (एक्नॉलेजमेंट ऑफ कंट्री)"
+ },
+ {
+  "t": "Anzac",
+  "ar": "أنزاك",
+  "d": "The Australian and New Zealand Army Corps. Anzac Day on 25 April remembers those who served and died.",
+  "zh": "澳新军团",
+  "vi": "Anzac (Quân đoàn Úc và New Zealand)",
+  "hi": "एंज़ैक (ऑस्ट्रेलियाई और न्यूज़ीलैंड सेना कोर)"
+ },
+ {
+  "t": "Australian Public Service",
+  "ar": "الخدمة العامة الأسترالية",
+  "d": "Government departments and the people who work in them.",
+  "zh": "澳大利亚公共服务部门",
+  "vi": "Cơ quan Công vụ Úc",
+  "hi": "ऑस्ट्रेलियाई लोक सेवा"
+ },
+ {
+  "t": "Bill",
+  "ar": "مشروع قانون",
+  "d": "A proposal for a new law or a change to an existing law.",
+  "zh": "法案",
+  "vi": "Dự luật",
+  "hi": "विधेयक"
+ },
+ {
+  "t": "Cabinet",
+  "ar": "مجلس الوزراء",
+  "d": "The key decision making body of government, made up of the ministers with the most important portfolios.",
+  "zh": "内阁",
+  "vi": "Nội các",
+  "hi": "कैबिनेट"
+ },
+ {
+  "t": "civil unrest",
+  "ar": "اضطرابات مدنية",
+  "d": "Large demonstrations or riots, usually against a government decision.",
+  "zh": "社会动荡",
+  "vi": "bất ổn xã hội",
+  "hi": "सामाजिक अशांति"
+ },
+ {
+  "t": "coalition",
+  "ar": "ائتلاف",
+  "d": "Two or more political parties joining together, usually to form a government or opposition.",
+  "zh": "联合政府",
+  "vi": "liên minh",
+  "hi": "गठबंधन"
+ },
+ {
+  "t": "constitutional monarchy",
+  "ar": "ملكية دستورية",
+  "d": "A country where a king or queen is head of state but their powers are limited by the Constitution.",
+  "zh": "君主立宪制",
+  "vi": "quân chủ lập hiến",
+  "hi": "संवैधानिक राजतंत्र"
+ },
+ {
+  "t": "Constitution",
+  "ar": "الدستور",
+  "d": "The supreme law of Australia. The government must follow it.",
+  "zh": "宪法",
+  "vi": "Hiến pháp",
+  "hi": "संविधान"
+ },
+ {
+  "t": "court",
+  "ar": "محكمة",
+  "d": "A place where a judge or magistrate hears legal cases.",
+  "zh": "法院",
+  "vi": "tòa án",
+  "hi": "अदालत"
+ },
+ {
+  "t": "cyber abuse",
+  "ar": "الإساءة عبر الإنترنت",
+  "d": "Using technology to threaten, scare, harass or humiliate someone.",
+  "zh": "网络欺凌与网络滥用",
+  "vi": "lạm dụng trên mạng",
+  "hi": "साइबर दुर्व्यवहार"
+ },
+ {
+  "t": "democracy",
+  "ar": "ديمقراطية",
+  "d": "Government by the people through elected representatives.",
+  "zh": "民主",
+  "vi": "dân chủ",
+  "hi": "लोकतंत्र"
+ },
+ {
+  "t": "domestic and family violence",
+  "ar": "العنف الأسري",
+  "d": "Behaviour or threats that aim to control a partner by causing fear. It is against the law.",
+  "zh": "家庭暴力",
+  "vi": "bạo lực gia đình",
+  "hi": "घरेलू और पारिवारिक हिंसा"
+ },
+ {
+  "t": "election",
+  "ar": "انتخابات",
+  "d": "When citizens choose people to represent them in parliament.",
+  "zh": "选举",
+  "vi": "bầu cử",
+  "hi": "चुनाव"
+ },
+ {
+  "t": "electoral roll",
+  "ar": "سجل الناخبين",
+  "d": "The list of people enrolled to vote.",
+  "zh": "选民名册",
+  "vi": "danh sách cử tri",
+  "hi": "मतदाता सूची"
+ },
+ {
+  "t": "electorate",
+  "ar": "دائرة انتخابية",
+  "d": "A district of voters who elect a member of the House of Representatives.",
+  "zh": "选区",
+  "vi": "đơn vị bầu cử",
+  "hi": "निर्वाचन क्षेत्र"
+ },
+ {
+  "t": "equality",
+  "ar": "مساواة",
+  "d": "The same status for everyone.",
+  "zh": "平等",
+  "vi": "bình đẳng",
+  "hi": "समानता"
+ },
+ {
+  "t": "executive power",
+  "ar": "السلطة التنفيذية",
+  "d": "The power to put laws into practice.",
+  "zh": "行政权",
+  "vi": "quyền hành pháp",
+  "hi": "कार्यकारी शक्ति"
+ },
+ {
+  "t": "fair go",
+  "ar": "فرصة عادلة",
+  "d": "Everyone gets an equal opportunity to succeed, whatever their background.",
+  "zh": "公平对待（fair go）",
+  "vi": "cơ hội công bằng (fair go)",
+  "hi": "निष्पक्ष अवसर (फ़ेयर गो)"
+ },
+ {
+  "t": "federation",
+  "ar": "اتحاد فيدرالي",
+  "d": "Colonies uniting into one nation while keeping some powers. It happened in 1901.",
+  "zh": "联邦",
+  "vi": "liên bang",
+  "hi": "संघ"
+ },
+ {
+  "t": "First Fleet",
+  "ar": "الأسطول الأول",
+  "d": "The 11 ships that brought convicts from Britain to New South Wales in 1788.",
+  "zh": "第一舰队",
+  "vi": "Hạm đội Thứ nhất",
+  "hi": "फर्स्ट फ्लीट"
+ },
+ {
+  "t": "forced marriage",
+  "ar": "زواج قسري",
+  "d": "A marriage where one or both people did not freely choose. It is against the law.",
+  "zh": "强迫婚姻",
+  "vi": "cưỡng ép hôn nhân",
+  "hi": "जबरन विवाह"
+ },
+ {
+  "t": "integration",
+  "ar": "الاندماج",
+  "d": "Adapting so that migrants can take part in and contribute to their new society.",
+  "zh": "融入社会",
+  "vi": "hòa nhập",
+  "hi": "एकीकरण"
+ },
+ {
+  "t": "judicial power",
+  "ar": "السلطة القضائية",
+  "d": "The power to interpret and apply the law.",
+  "zh": "司法权",
+  "vi": "quyền tư pháp",
+  "hi": "न्यायिक शक्ति"
+ },
+ {
+  "t": "legislative power",
+  "ar": "السلطة التشريعية",
+  "d": "The power to make and change laws.",
+  "zh": "立法权",
+  "vi": "quyền lập pháp",
+  "hi": "विधायी शक्ति"
+ },
+ {
+  "t": "liberties",
+  "ar": "الحريات",
+  "d": "Personal freedom and independence.",
+  "zh": "自由",
+  "vi": "các quyền tự do",
+  "hi": "स्वतंत्रताएँ"
+ },
+ {
+  "t": "magistrate",
+  "ar": "قاضٍ في محكمة أدنى",
+  "d": "A judge of a lower court.",
+  "zh": "治安法官",
+  "vi": "thẩm phán sơ cấp",
+  "hi": "मजिस्ट्रेट"
+ },
+ {
+  "t": "mateship",
+  "ar": "روح الزمالة",
+  "d": "Helping and receiving help from others, especially in hard times.",
+  "zh": "伙伴情谊（mateship）",
+  "vi": "tình bạn thân thiết (mateship)",
+  "hi": "दोस्ती का भाव (मेटशिप)"
+ },
+ {
+  "t": "parliamentary democracy",
+  "ar": "ديمقراطية برلمانية",
+  "d": "A system where citizens regularly elect representatives to parliament.",
+  "zh": "议会民主制",
+  "vi": "dân chủ nghị viện",
+  "hi": "संसदीय लोकतंत्र"
+ },
+ {
+  "t": "political party",
+  "ar": "حزب سياسي",
+  "d": "A group of people with similar ideas about how a country should be governed.",
+  "zh": "政党",
+  "vi": "đảng chính trị",
+  "hi": "राजनीतिक दल"
+ },
+ {
+  "t": "portfolio",
+  "ar": "حقيبة وزارية",
+  "d": "The area of government a minister is responsible for.",
+  "zh": "部门职责（部长职务）",
+  "vi": "bộ (nhiệm vụ của bộ trưởng)",
+  "hi": "विभाग (मंत्री का पोर्टफोलियो)"
+ },
+ {
+  "t": "racism",
+  "ar": "عنصرية",
+  "d": "Prejudice, discrimination or hatred toward someone because of their race, colour, or national or ethnic origin.",
+  "zh": "种族歧视",
+  "vi": "phân biệt chủng tộc",
+  "hi": "नस्लवाद"
+ },
+ {
+  "t": "referendum",
+  "ar": "استفتاء",
+  "d": "A vote by all voters on a proposed change to the Constitution.",
+  "zh": "全民公投",
+  "vi": "trưng cầu dân ý",
+  "hi": "जनमत संग्रह"
+ },
+ {
+  "t": "representative",
+  "ar": "ممثل",
+  "d": "A person who acts or speaks for others.",
+  "zh": "代表",
+  "vi": "đại diện",
+  "hi": "प्रतिनिधि"
+ },
+ {
+  "t": "Royal Assent",
+  "ar": "الموافقة الملكية",
+  "d": "The Governor-General signing a Bill so it becomes law.",
+  "zh": "御准（国王或总督批准法案）",
+  "vi": "Sự phê chuẩn của Hoàng gia",
+  "hi": "शाही स्वीकृति"
+ },
+ {
+  "t": "Rule of Law",
+  "ar": "سيادة القانون",
+  "d": "Everyone, including the government, is bound by the law.",
+  "zh": "法治",
+  "vi": "pháp quyền",
+  "hi": "कानून का शासन"
+ },
+ {
+  "t": "secret ballot",
+  "ar": "اقتراع سري",
+  "d": "Voting in private so no one can pressure you.",
+  "zh": "无记名投票",
+  "vi": "bỏ phiếu kín",
+  "hi": "गुप्त मतदान"
+ },
+ {
+  "t": "secular",
+  "ar": "علماني",
+  "d": "Separate from religion. The government has no official religion.",
+  "zh": "世俗的（政教分离）",
+  "vi": "thế tục (tách biệt tôn giáo)",
+  "hi": "धर्मनिरपेक्ष"
+ },
+ {
+  "t": "self-sufficient",
+  "ar": "مكتفٍ ذاتيًا",
+  "d": "Able to provide for your own needs.",
+  "zh": "自给自足",
+  "vi": "tự lực",
+  "hi": "आत्मनिर्भर"
+ },
+ {
+  "t": "Senate",
+  "ar": "مجلس الشيوخ",
+  "d": "The Upper House of the Australian Parliament, with 76 senators.",
+  "zh": "参议院",
+  "vi": "Thượng viện",
+  "hi": "सीनेट"
+ },
+ {
+  "t": "Services Australia",
+  "ar": "خدمات أستراليا",
+  "d": "The agency that delivers Medicare, Centrelink and Child Support.",
+  "zh": "澳大利亚服务署",
+  "vi": "Services Australia (cơ quan dịch vụ)",
+  "hi": "सर्विसेज़ ऑस्ट्रेलिया"
+ },
+ {
+  "t": "shire",
+  "ar": "مقاطعة محلية",
+  "d": "A local government area.",
+  "zh": "郡（地方政府区域）",
+  "vi": "hạt (khu vực chính quyền địa phương)",
+  "hi": "शायर (स्थानीय सरकार क्षेत्र)"
+ },
+ {
+  "t": "social security",
+  "ar": "الضمان الاجتماعي",
+  "d": "Government pensions and benefits for people who need help, such as the unemployed or elderly.",
+  "zh": "社会保障",
+  "vi": "an sinh xã hội",
+  "hi": "सामाजिक सुरक्षा"
+ },
+ {
+  "t": "values",
+  "ar": "قيم",
+  "d": "The principles that help people decide what is right and wrong.",
+  "zh": "价值观",
+  "vi": "giá trị",
+  "hi": "मूल्य"
+ },
+ {
+  "t": "volunteer",
+  "ar": "متطوع",
+  "d": "A person who gives their time without being paid.",
+  "zh": "志愿者",
+  "vi": "tình nguyện viên",
+  "hi": "स्वयंसेवक"
+ },
+ {
+  "t": "Welcome to Country",
+  "ar": "الترحيب بالأرض",
+  "d": "A ceremony by an Aboriginal or Torres Strait Islander custodian welcoming visitors to their traditional land.",
+  "zh": "欢迎仪式",
+  "vi": "Nghi lễ Chào đón",
+  "hi": "स्वागत समारोह (वेलकम टू कंट्री)"
+ }
 ]

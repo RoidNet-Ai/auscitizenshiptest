@@ -28,12 +28,14 @@ void main() {
       expect(q.options.toSet().length, 4, reason: 'repeated option ${q.id}');
       expect(q.text.trim().isNotEmpty && q.why.trim().isNotEmpty, isTrue);
       expect(topicIds.contains(q.topic), isTrue, reason: q.id);
-      expect(q.page, inInclusiveRange(7, 43), reason: q.id);
+      expect(q.page, inInclusiveRange(5, 43), reason: q.id);
     }
     expect(c.valuesPool.length, greaterThanOrEqualTo(50));
     for (final t in c.topics) {
       expect(c.forTopic(t.id), isNotEmpty, reason: t.id);
       expect(t.facts, isNotEmpty);
+      expect(t.guide.length, greaterThanOrEqualTo(1), reason: t.id);
+      expect(t.guide.join(' ').split(' ').length, greaterThan(40), reason: t.id);
     }
     expect(c.glossary.length, greaterThanOrEqualTo(30));
   });
@@ -80,5 +82,29 @@ void main() {
     final now = DateTime(2026, 1, 1);
     expect(Srs.due(now, 3), DateTime(2026, 1, 4));
   });
-}
 
+  test('challenge tier stays out of mocks, topics and the daily question', () async {
+    final c = await _content();
+    expect(c.challenge.length, greaterThanOrEqualTo(40));
+    final hard = c.challenge.map((q) => q.id).toSet();
+    for (var seed = 0; seed < 20; seed++) {
+      final m = QuizEngine.mockTest(c, Random(seed));
+      expect(m.any((i) => hard.contains(i.question.id)), isFalse);
+    }
+    expect(c.valuesPool.any((q) => hard.contains(q.id)), isFalse);
+    expect(c.standard.any((q) => q.hard), isFalse);
+    final d = DateTime(2027, 3, 4);
+    expect(QuizEngine.dailyQuestion(c, d).id, QuizEngine.dailyQuestion(c, DateTime(2027, 3, 4, 22)).id);
+    expect(hard.contains(QuizEngine.dailyQuestion(c, d).id), isFalse);
+  });
+
+  test('a mock test avoids questions from recent mocks when enough are fresh', () async {
+    final c = await _content();
+    final first = QuizEngine.mockTest(c, Random(1));
+    final seen = {for (final i in first) i.question.id};
+    final second = QuizEngine.mockTest(c, Random(2), recent: seen);
+    expect(second.where((i) => seen.contains(i.question.id)), isEmpty);
+    expect(second.length, 20);
+    expect(second.where((i) => i.question.isValues).length, 5);
+  });
+}

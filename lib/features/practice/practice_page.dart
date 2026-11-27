@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/widgets/common.dart';
 
@@ -16,6 +17,8 @@ class PracticePage extends ConsumerWidget {
     final now = ref.read(clockProvider)();
     final due = s.dueCount(now);
     final cs = Theme.of(context).colorScheme;
+    final pro = ref.watch(unlockedProvider);
+    final capped = !pro && s.mocksOn(now) >= 1;
     return Scaffold(
       appBar: AppBar(title: Text(l('practice'))),
       body: ListView(
@@ -24,7 +27,7 @@ class PracticePage extends ConsumerWidget {
           ActionTile(
             icon: Icons.timer,
             title: l('mock_test'),
-            subtitle: l('mock_sub'),
+            subtitle: capped ? l('mock_limit_title') : l('mock_sub'),
             accent: cs.secondaryContainer,
             onTap: () => context.push('/exam'),
           ),
@@ -54,8 +57,15 @@ class PracticePage extends ConsumerWidget {
           ActionTile(
             icon: Icons.report_problem_outlined,
             title: l('weak_spots'),
-            subtitle: l('weak_sub'),
+            subtitle: pro ? l('weak_sub') : '${l('pro_badge')} · ${l('weak_sub')}',
             onTap: () => context.push('/quiz/weak'),
+          ),
+          const SizedBox(height: 10),
+          ActionTile(
+            icon: Icons.local_fire_department,
+            title: l('challenge'),
+            subtitle: pro ? l('challenge_sub') : '${l('pro_badge')} · ${l('challenge_sub')}',
+            onTap: () => context.push('/quiz/challenge'),
           ),
           const SizedBox(height: 10),
           ActionTile(

@@ -11,6 +11,11 @@ import '../../core/l10n/strings.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/services/interstitial_service.dart';
+import '../../core/services/pro_gate.dart';
+import '../../core/services/purchase_service.dart';
+import 'package:in_app_review/in_app_review.dart';
+import '../paywall/paywall_page.dart';
 import '../quiz/question_view.dart';
 
 /// Real-format mock test: 20 questions, 45 minutes, no feedback until the end.
@@ -37,7 +42,11 @@ class _ExamPageState extends ConsumerState<ExamPage> {
 
   void _begin() {
     final c = ref.read(contentProvider).requireValue;
-    final items = QuizEngine.mockTest(c, ref.read(randomProvider));
+    final items = QuizEngine.mockTest(
+      c,
+      ref.read(randomProvider),
+      recent: ref.read(appProvider).recentMockIds.toSet(),
+    );
     setState(() {
       _items = items;
       _answers = List<int?>.filled(items.length, null);
@@ -59,8 +68,15 @@ class _ExamPageState extends ConsumerState<ExamPage> {
       n.answer(items[i].question.id, correct: _answers[i] == items[i].correctIndex);
     }
     final v = QuizEngine.grade(items, _answers);
-    n.recordMock(v);
+    n.recordMock(v, [for (final i in items) i.question.id]);
     setState(() => _verdict = v);
+    if (v.passed && !ref.read(appProvider).reviewAsked) {
+      n.markReviewAsked();
+      Future<void>.delayed(const Duration(seconds: 2), () async {
+        final r = InAppReview.instance;
+        if (await r.isAvailable()) await r.requestReview();
+      });
+    }
   }
 
   Future<void> _confirmFinish() async {
@@ -92,7 +108,20 @@ class _ExamPageState extends ConsumerState<ExamPage> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     if (_items == null) return _intro(context, l);
-    if (_verdict != null) return _results(context, l);
+    if (_verdict != null) {
+      return ExamResultsView(
+        verdict: _verdict!,
+        items: _items!,
+        answers: _answers,
+        onRetry: () => context.pushReplacement('/exam'),
+        onDone: () {
+          final router = GoRouter.of(context);
+          router.pop();
+          ref.read(interstitialProvider).maybeShow();
+          PaywallTrigger.maybe(ref, router);
+        },
+      );
+    }
     final items = _items!;
     final cs = Theme.of(context).colorScheme;
     final item = items[_i];
@@ -121,7 +150,9 @@ class _ExamPageState extends ConsumerState<ExamPage> {
             IconButton(
               tooltip: l('listen'),
               icon: const Icon(Icons.volume_up),
-              onPressed: () => ref.read(ttsProvider).speak(item.spokenText),
+              onPressed: () {
+                if (requirePro(context, ref)) ref.read(ttsProvider).speak(item.spokenText);
+              },
             ),
           ],
         ),
@@ -201,6 +232,30 @@ class _ExamPageState extends ConsumerState<ExamPage> {
 
   Widget _intro(BuildContext context, L l) {
     final t = Theme.of(context).textTheme;
+    final now = ref.read(clockProvider)();
+    final capped = !ref.watch(unlockedProvider) && ref.watch(appProvider).mocksOn(now) >= 1;
+    if (capped) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l('mock_test'))),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Spacer(),
+              Icon(Icons.lock_clock, size: 72, color: AppColors.accentText(context)),
+              const SizedBox(height: 16),
+              Text(l('mock_limit_title'), textAlign: TextAlign.center, style: t.headlineSmall),
+              const SizedBox(height: 12),
+              Text(l('mock_limit_body'), textAlign: TextAlign.center, style: t.bodyLarge),
+              const Spacer(),
+              FilledButton(onPressed: () => context.push('/paywall'), child: Text(l('unlock_pro'))),
+              const SizedBox(height: 10),
+              OutlinedButton(onPressed: () => context.go('/practice'), child: Text(l('back'))),
+            ],
+          ),
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(title: Text(l('mock_test'))),
       body: Padding(
@@ -220,10 +275,29 @@ class _ExamPageState extends ConsumerState<ExamPage> {
       ),
     );
   }
+}
 
-  Widget _results(BuildContext context, L l) {
-    final v = _verdict!;
-    final items = _items!;
+/// Result page of a mock test. Public so store screenshots can render it.
+class ExamResultsView extends StatelessWidget {
+  const ExamResultsView({
+    super.key,
+    required this.verdict,
+    required this.items,
+    required this.answers,
+    required this.onRetry,
+    required this.onDone,
+  });
+
+  final Verdict verdict;
+  final List<QuizItem> items;
+  final List<int?> answers;
+  final VoidCallback onRetry;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final v = verdict;
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final color = v.passed ? AppColors.good(context) : AppColors.bad(context);
@@ -260,16 +334,16 @@ class _ExamPageState extends ConsumerState<ExamPage> {
           Text(l('review_answers'), style: t.titleLarge),
           const SizedBox(height: 10),
           for (var i = 0; i < items.length; i++) ...[
-            _ReviewTile(index: i, item: items[i], answer: _answers[i]),
+            _ReviewTile(index: i, item: items[i], answer: answers[i]),
             const SizedBox(height: 8),
           ],
           const SizedBox(height: 8),
           FilledButton(
-            onPressed: () => context.pushReplacement('/exam'),
+            onPressed: onRetry,
             child: Text(l('try_again')),
           ),
           const SizedBox(height: 10),
-          OutlinedButton(onPressed: () => context.pop(), child: Text(l('done'))),
+          OutlinedButton(onPressed: onDone, child: Text(l('done'))),
         ],
       ),
     );

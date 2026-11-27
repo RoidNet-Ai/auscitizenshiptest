@@ -11,6 +11,9 @@ import 'features/glossary/glossary_page.dart';
 import 'features/home/home_page.dart';
 import 'features/learn/learn_pages.dart';
 import 'features/onboarding/onboarding_page.dart';
+import 'features/paywall/paywall_page.dart';
+import 'core/services/ads_service.dart';
+import 'core/services/purchase_service.dart';
 import 'features/practice/practice_page.dart';
 import 'features/progress/progress_page.dart';
 import 'features/quiz/quiz_page.dart';
@@ -22,6 +25,12 @@ import 'features/testday/test_day_page.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/splash',
+    redirect: (context, state) {
+      final p = state.uri.path;
+      final locked = p == '/quiz/weak' || p == '/quiz/challenge';
+      if (locked && !ref.read(unlockedProvider)) return '/paywall';
+      return null;
+    },
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
@@ -41,6 +50,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/gate', builder: (_, _) => const QuizPage(kind: 'gate')),
       GoRoute(path: '/exam', builder: (_, _) => const ExamPage()),
       GoRoute(path: '/testday', builder: (_, _) => const TestDayPage()),
+      GoRoute(path: '/paywall', builder: (_, s) => PaywallPage(welcome: s.uri.queryParameters['welcome'] == '1')),
       GoRoute(path: '/about', builder: (_, _) => const AboutPage()),
     ],
   );
@@ -62,10 +72,10 @@ class App extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
       themeMode: mode,
-      theme: AppTheme.build(Brightness.light, arabic: s.isArabic),
-      darkTheme: AppTheme.build(Brightness.dark, arabic: s.isArabic),
+      theme: AppTheme.build(Brightness.light, lang: s.langCode),
+      darkTheme: AppTheme.build(Brightness.dark, lang: s.langCode),
       locale: Locale(s.langCode),
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: [for (final (code, _) in L.languages) Locale(code)],
       localizationsDelegates: [
         ...GlobalMaterialLocalizations.delegates,
       ],
@@ -80,17 +90,36 @@ class App extends ConsumerWidget {
 }
 
 /// Five-tab shell. Pressing back twice on the first tab exits the app.
-class Shell extends StatefulWidget {
+class Shell extends ConsumerStatefulWidget {
   const Shell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  State<Shell> createState() => _ShellState();
+  ConsumerState<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> {
+class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
   DateTime? _lastBack;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) ref.read(proProvider.notifier).recheck();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Consent first, then ads. No-op without ad ids or for Pro users.
+    Future.microtask(() => ref.read(adsGateProvider.notifier).start());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +144,7 @@ class _ShellState extends State<Shell> {
           ..showSnackBar(SnackBar(content: Text(l('press_back'))));
       },
       child: Scaffold(
-        body: s,
+        body: Column(children: [Expanded(child: s), const AdBanner()]),
         bottomNavigationBar: NavigationBar(
           selectedIndex: s.currentIndex,
           onDestinationSelected: (i) => s.goBranch(i, initialLocation: i == s.currentIndex),

@@ -25,15 +25,30 @@ class Verdict {
 class QuizEngine {
   const QuizEngine._();
 
+  /// The question of the day: the same for everyone on a given date.
+  static Question dailyQuestion(Content c, DateTime day) {
+    final pool = c.standard;
+    final n = DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/ 86400000;
+    return pool[(n * 7919) % pool.length];
+  }
+
   static List<QuizItem> items(Iterable<Question> qs, Random rng) =>
       [for (final q in qs) QuizItem.shuffled(q, rng)];
 
+  /// Shuffles, then moves questions from [recent] mock tests to the back so a
+  /// new test starts with fresh ones.
+  static List<Question> _fresh(Iterable<Question> qs, Set<String> recent, Random rng) {
+    final all = [...qs]..shuffle(rng);
+    return [...all.where((q) => !recent.contains(q.id)), ...all.where((q) => recent.contains(q.id))];
+  }
+
   /// 20 questions: 5 from the values pool and 15 from the rest, with at most
-  /// three from any one topic so a mock test covers the whole book.
-  static List<QuizItem> mockTest(Content c, Random rng) {
-    final values = [...c.valuesPool]..shuffle(rng);
+  /// three from any one topic so a mock test covers the whole book. Questions
+  /// in [recent] are used only when nothing fresh is left.
+  static List<QuizItem> mockTest(Content c, Random rng, {Set<String> recent = const {}}) {
+    final values = _fresh(c.valuesPool, recent, rng);
     final picked = <Question>[...values.take(AppConfig.examValuesQuestions)];
-    final rest = c.questions.where((q) => !q.isValues).toList()..shuffle(rng);
+    final rest = _fresh(c.standard.where((q) => !q.isValues), recent, rng);
     final perTopic = <String, int>{};
     for (final q in rest) {
       if (picked.length == AppConfig.examQuestions) break;
