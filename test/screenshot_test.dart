@@ -22,9 +22,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Raw 3x captures land in /tmp/storeshots for tools/build_frames.py.
 Future<void> _loadFonts() async {
   final inter = await File('test/fonts/InterVariable.ttf').readAsBytes();
-  await (FontLoader('Roboto')..addFont(Future.value(ByteData.sublistView(inter)))).load();
+  await (FontLoader(
+    'Roboto',
+  )..addFont(Future.value(ByteData.sublistView(inter)))).load();
   final fr = await File('assets/fonts/Fraunces.ttf').readAsBytes();
-  await (FontLoader('Fraunces')..addFont(Future.value(ByteData.sublistView(fr)))).load();
+  await (FontLoader(
+    'Fraunces',
+  )..addFont(Future.value(ByteData.sublistView(fr)))).load();
   final al = FontLoader('Almarai');
   for (final f in ['Regular', 'Bold', 'ExtraBold']) {
     final b = await File('assets/fonts/Almarai-$f.ttf').readAsBytes();
@@ -33,20 +37,29 @@ Future<void> _loadFonts() async {
   await al.load();
   for (final (family, path) in [
     ('FallbackZh', '/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf'),
-    ('FallbackHi', '/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf'),
+    (
+      'FallbackHi',
+      '/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf',
+    ),
   ]) {
     final b = await File(path).readAsBytes();
-    await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(b)))).load();
+    await (FontLoader(
+      family,
+    )..addFont(Future.value(ByteData.sublistView(b)))).load();
   }
   AppTheme.fontFallback = const ['FallbackZh', 'FallbackHi'];
-  final icons = await File('test/fonts/MaterialIcons-Regular.otf').readAsBytes();
-  await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons)))).load();
+  final icons = await File('test/fonts/MaterialIcons-Regular.otf')
+      .readAsBytes();
+  await (FontLoader(
+    'MaterialIcons',
+  )..addFont(Future.value(ByteData.sublistView(icons)))).load();
 }
 
 final DateTime _now = DateTime(2026, 11, 26, 9);
 
 String _seed(String lang) {
-  final qs = jsonDecode(File('assets/data/questions.json').readAsStringSync()) as List;
+  final qs =
+      jsonDecode(File('assets/data/questions.json').readAsStringSync()) as List;
   final cards = <String, List<int>>{};
   for (var i = 0; i < qs.length; i++) {
     final id = (qs[i] as Map)['id'] as String;
@@ -59,7 +72,8 @@ String _seed(String lang) {
     }
   }
   final days = [
-    for (var i = 0; i < 6; i++) _now.subtract(Duration(days: i)).toIso8601String().substring(0, 10),
+    for (var i = 0; i < 6; i++)
+      _now.subtract(Duration(days: i)).toIso8601String().substring(0, 10),
   ];
   return jsonEncode({
     'onboarded': true,
@@ -70,9 +84,30 @@ String _seed(String lang) {
     'testDate': DateTime(2026, 12, 18).toIso8601String(),
     'cards': cards,
     'mocks': [
-      {'d': _now.subtract(const Duration(days: 4)).toIso8601String(), 'c': 14, 't': 20, 'vc': 5, 'vt': 5, 'p': false},
-      {'d': _now.subtract(const Duration(days: 2)).toIso8601String(), 'c': 16, 't': 20, 'vc': 4, 'vt': 5, 'p': false},
-      {'d': _now.subtract(const Duration(days: 1)).toIso8601String(), 'c': 18, 't': 20, 'vc': 5, 'vt': 5, 'p': true},
+      {
+        'd': _now.subtract(const Duration(days: 4)).toIso8601String(),
+        'c': 14,
+        't': 20,
+        'vc': 5,
+        'vt': 5,
+        'p': false,
+      },
+      {
+        'd': _now.subtract(const Duration(days: 2)).toIso8601String(),
+        'c': 16,
+        't': 20,
+        'vc': 4,
+        'vt': 5,
+        'p': false,
+      },
+      {
+        'd': _now.subtract(const Duration(days: 1)).toIso8601String(),
+        'c': 18,
+        't': 20,
+        'vc': 5,
+        'vt': 5,
+        'p': true,
+      },
     ],
     'gate': [false, true, true],
     'days': days,
@@ -98,7 +133,9 @@ Future<void> _pump(WidgetTester tester, String lang) async {
     ),
   );
   await tester.pump();
-  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2500)));
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 2500)),
+  );
   await tester.pump(const Duration(milliseconds: 800));
   await _settle(tester);
 }
@@ -111,7 +148,9 @@ Future<void> _settle(WidgetTester tester) async {
 
 Future<void> _save(WidgetTester tester, String name) async {
   final dir = Directory('/tmp/storeshots')..createSync(recursive: true);
-  RenderObject ro = tester.element(find.byType(RepaintBoundary).first).renderObject!;
+  RenderObject ro = tester
+      .element(find.byType(RepaintBoundary).first)
+      .renderObject!;
   while (!ro.isRepaintBoundary) {
     ro = ro.parent!;
   }
@@ -120,7 +159,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   await tester.runAsync(() async {
     final img = await f;
     final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-    await File('${dir.path}/$name.png').writeAsBytes(bytes!.buffer.asUint8List());
+    await File('${dir.path}/$name.png')
+        .writeAsBytes(bytes!.buffer.asUint8List());
     img.dispose();
   });
 }
@@ -159,7 +199,9 @@ Future<void> _shoot(WidgetTester tester, String lang) async {
   await _tapText(tester, 'B');
   await _save(tester, 'exam$sfx');
 
-  final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+  final container = ProviderScope.containerOf(
+    tester.element(find.byType(Scaffold).first),
+  );
   final content = container.read(contentProvider).value!;
   final items = QuizEngine.mockTest(content, Random(7));
   // 16 of 20 right, but one of the five values questions missed: not passed.
@@ -178,20 +220,28 @@ Future<void> _shoot(WidgetTester tester, String lang) async {
     answers.add(miss ? (it.correctIndex + 1) % 4 : it.correctIndex);
   }
   final verdict = QuizEngine.grade(items, answers);
-  unawaited(Navigator.of(tester.element(find.byType(Scaffold).first), rootNavigator: true).push(
-    MaterialPageRoute<void>(
-      builder: (_) => ExamResultsView(
-        verdict: verdict,
-        items: items,
-        answers: answers,
-        onRetry: () {},
-        onDone: () {},
+  unawaited(
+    Navigator.of(
+      tester.element(find.byType(Scaffold).first),
+      rootNavigator: true,
+    ).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ExamResultsView(
+          verdict: verdict,
+          items: items,
+          answers: answers,
+          onRetry: () {},
+          onDone: () {},
+        ),
       ),
     ),
-  ));
+  );
   await _settle(tester);
   await _save(tester, 'result$sfx');
-  Navigator.of(tester.element(find.byType(Scaffold).last), rootNavigator: true).pop();
+  Navigator.of(
+    tester.element(find.byType(Scaffold).last),
+    rootNavigator: true,
+  ).pop();
   await _settle(tester);
 
   _go(tester, '/progress');
@@ -219,14 +269,21 @@ Future<void> _shoot(WidgetTester tester, String lang) async {
   await _save(tester, 'practice$sfx');
 }
 
+/// Store-shot generator: slow, writes PNGs. Run with --dart-define=STORE_SHOTS=true.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(_loadFonts);
 
   for (final (lang, _) in L.languages) {
-    testWidgets('store screenshots $lang', tags: ['screenshots'], (tester) async {
-      await _pump(tester, lang);
-      await _shoot(tester, lang);
-    });
+    testWidgets(
+      'store screenshots $lang',
+      tags: ['screenshots'],
+      skip: !const bool.fromEnvironment('STORE_SHOTS'),
+      timeout: const Timeout(Duration(minutes: 10)),
+      (tester) async {
+        await _pump(tester, lang);
+        await _shoot(tester, lang);
+      },
+    );
   }
 }
