@@ -13,6 +13,7 @@ class AppConfig {
   static const bool isReligiousApp = false;
   static const bool adsEnabled = false;
   static const bool iapEnabled = false;
+  static const bool useFirebase = true; // project roidnet-ai-2
 
   static String get privacyPolicyUrl =>
       'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
