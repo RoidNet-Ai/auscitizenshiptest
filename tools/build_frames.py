@@ -89,11 +89,11 @@ TEXT = {
     ],
 }
 FEATURE = {
-    'en': ('Australian\nCitizenship Test', ['Values Gate', 'Mock test', '675 questions']),
+    'en': ('Australian\nCitizenship Test', ['Values Gate', 'Mock test', '634 questions']),
     'ar': ('اختبار الجنسية الأسترالية', ['أسئلة أصلية', 'بوابة القيم', 'اختبار تجريبي']),
-    'zh': ('澳洲公民入籍考试', ['价值观关卡', '模拟考试', '675 道题']),
-    'vi': ('Thi quốc tịch Úc', ['Cửa Giá trị', 'Thi thử', '675 câu hỏi']),
-    'hi': ('ऑस्ट्रेलियाई\nनागरिकता टेस्ट', ['वैल्यूज़ गेट', 'मॉक टेस्ट', '675 प्रश्न']),
+    'zh': ('澳洲公民入籍考试', ['价值观关卡', '模拟考试', '634 道题']),
+    'vi': ('Thi quốc tịch Úc', ['Cửa Giá trị', 'Thi thử', '634 câu hỏi']),
+    'hi': ('ऑस्ट्रेलियाई\nनागरिकता टेस्ट', ['वैल्यूज़ गेट', 'मॉक टेस्ट', '634 प्रश्न']),
 }
 PLAY_FRAMES = 8
 

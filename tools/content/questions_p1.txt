@@ -128,7 +128,6 @@ states|10|Perth is the capital of which state?|Western Australia|South Australia
 states|10|Adelaide is the capital of which state?|South Australia|Victoria|Tasmania|Western Australia|Adelaide is the capital city of South Australia.
 states|10|Hobart is the capital of which state?|Tasmania|Victoria|Queensland|South Australia|Hobart is the capital city of Tasmania.
 states|10|Darwin is the capital of which territory?|The Northern Territory|The Australian Capital Territory|Queensland|Western Australia|Darwin is the capital city of the Northern Territory.
-states|11|Which state was the first colony established by the British?|New South Wales|Victoria|Tasmania|Western Australia|New South Wales was the first colony established by the British.
 states|11|Which state's wealth from the gold rush of the 1850s built many fine buildings?|Victoria|Western Australia|Queensland|Tasmania|Many fine buildings in Victoria were built from the wealth created by the gold rush of the 1850s.
 states|11|Where do the Torres Strait Islands lie?|To the north of Queensland|To the south of Tasmania|To the west of Perth|East of New South Wales|The Torres Strait Islands lie to the north of Queensland.
 states|11|Which of these is true about Queensland?|It is the second largest state with tropical rainforests|It is the smallest state|It is a territory|It is mostly desert in the east|Queensland is the second largest state and has tropical rainforests, temperate coastal areas and a dry inland.

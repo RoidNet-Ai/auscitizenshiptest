@@ -17,7 +17,7 @@ TEST COUNTDOWN AND DAILY HABIT
 Set your test date and see the days left and about how many new questions a day you need. Get a question of the day, choose a daily goal and turn on an optional reminder. Reminders stay on your device.
 
 PRACTISE YOUR WAY
-- 675 original questions, each with an explanation and book page
+- 634 original questions, each with an explanation and book page
 - Spaced-repetition review for what you forget
 - Weak-area drills, quick 10 and topic quizzes
 - Challenge questions harder than the real test
