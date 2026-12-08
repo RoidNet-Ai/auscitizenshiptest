@@ -15,6 +15,7 @@ import '../../core/services/reminder_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/widgets/common.dart';
 
+import '../../core/widgets/roidnet_settings_section.dart';
 final _versionProvider = FutureProvider<String>(
   (ref) async => (await PackageInfo.fromPlatform()).version,
 );
@@ -280,6 +281,8 @@ class SettingsPage extends ConsumerWidget {
               onTap: () => openUrl(AppConfig.roidnetUrl),
             ),
           ),
+          const SizedBox(height: 12),
+          RoidnetSettingsSection(skip: {'apps', 'privacy', 'rate', 'share', 'terms'}),
         ],
       ),
     );
