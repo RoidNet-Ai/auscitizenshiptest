@@ -119,20 +119,25 @@ jobs:
           flutter pub get
 
       # --- Build Bundle (AAB) ---
-      - name: Fetch google-services.json (not committed)
+      - name: Firebase config (only when the app is registered)
         env:
           FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
-        run: bash .github/scripts/fetch_google_services.sh
+        run: |
+          if [ -n "$FIREBASE_SA_JSON" ] && bash .github/scripts/fetch_google_services.sh; then
+            echo "FB_DEFINE=--dart-define=FIREBASE_ENABLED=true" >> "$GITHUB_ENV"
+          else
+            echo "Firebase config not available; building without it."
+          fi
 
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
-        run: flutter build appbundle --release --no-pub
+        run: flutter build appbundle --release --no-pub $FB_DEFINE
 
 
       # --- Build APKs ---
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub
+        run: flutter build apk --release --target-platform android-arm64 --no-pub $FB_DEFINE
 
 
       # --- Create GitHub Release ---
