@@ -188,9 +188,9 @@ jobs:
             exit 1
           fi
           CAPTION="Australian Citizenship Test
-الحجم ٢٥٫٢ ميغابايت
-الأسئلة بالإنجليزية
-افتح اختبار وكمّله وشوف شاشة النتيجة"
+          الحجم ٢٥٫٢ ميغابايت
+          الأسئلة بالإنجليزية
+          افتح اختبار وكمّله وشوف شاشة النتيجة"
           python .github/scripts/send_to_telegram.py "$APK_PATH" "$CAPTION"
 
       # --- Notify on build FAILURE (short message, no logs) ---
