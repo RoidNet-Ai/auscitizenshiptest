@@ -140,9 +140,18 @@ jobs:
         run: flutter build apk --release --target-platform android-arm64 --no-pub $FB_DEFINE
 
 
+      - name: Upload APK artifact
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
       # --- Create GitHub Release ---
       - name: Publish GitHub Release
         if: ${{ success() }}
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "v${{ github.event.inputs.version_name }}-${{ github.event.inputs.version_code }}"
