@@ -183,13 +183,13 @@ jobs:
 
       # --- Notify on build FAILURE (short message, no logs) ---
       - name: Set up Python (on failure)
-        if: ${{ failure() }}
+        if: ${{ failure() && github.event.inputs.send_telegram == 'true' }}
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
       - name: Notify Telegram on failure
-        if: ${{ failure() }}
+        if: ${{ failure() && github.event.inputs.send_telegram == 'true' }}
         continue-on-error: true
         env:
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
