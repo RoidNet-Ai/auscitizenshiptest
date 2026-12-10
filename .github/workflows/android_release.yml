@@ -187,8 +187,11 @@ jobs:
             echo "❌ APK not found: $APK_PATH"
             exit 1
           fi
-          python .github/scripts/send_to_telegram.py "$APK_PATH" \
-            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+          CAPTION="Australian Citizenship Test
+الحجم ٢٥٫٢ ميغابايت
+الأسئلة بالإنجليزية
+افتح اختبار وكمّله وشوف شاشة النتيجة"
+          python .github/scripts/send_to_telegram.py "$APK_PATH" "$CAPTION"
 
       # --- Notify on build FAILURE (short message, no logs) ---
       - name: Set up Python (on failure)
