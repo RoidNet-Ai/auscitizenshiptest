@@ -14,6 +14,16 @@ if (hasGoogleServices) {
     apply(plugin = "com.google.firebase.crashlytics")
 }
 
+// AdMob application id for the manifest placeholder. The real id arrives from
+// CI (ADMOB_APP_ID_ANDROID); empty means the SDK never initialises and no ad is
+// requested. Google's sample app id is never a fallback.
+val admobAppId: String =
+    (System.getenv("ADMOB_APP_ID_ANDROID")
+        ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
+        ?.trim()
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?: ""
+
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -47,6 +57,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] = admobAppId
     }
 
     signingConfigs {
