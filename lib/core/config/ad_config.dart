@@ -13,4 +13,9 @@ class AdConfig {
 
   static String bannerUnit(bool isIos) => isIos ? bannerIos : bannerAndroid;
   static String interstitialUnit(bool isIos) => isIos ? interstitialIos : interstitialAndroid;
+
+  /// True only when a real unit id is configured for this build.
+  /// No test id is ever used as a fallback: without a real unit the app
+  /// shows no ads at all.
+  static bool get isConfigured => bannerUnitId.isNotEmpty;
 }

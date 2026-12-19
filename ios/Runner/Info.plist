@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>$(ADMOB_APP_ID)</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Allow tracking so the ads shown in this free study app can be relevant to you. Your answers and progress are never shared.</string>
 	<key>SKAdNetworkItems</key>

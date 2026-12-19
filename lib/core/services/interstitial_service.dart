@@ -24,7 +24,7 @@ class InterstitialService {
     if (unit.isEmpty) return;
     await InterstitialAd.load(
       adUnitId: unit,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) => _ad = ad,
         onAdFailedToLoad: (_) {},

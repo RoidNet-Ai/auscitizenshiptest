@@ -1,4 +1,3 @@
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -52,9 +51,7 @@ class AdsGate extends Notifier<bool> {
     if (defaultTargetPlatform != TargetPlatform.iOS) return;
     await Future<void>.delayed(const Duration(milliseconds: 1200));
     try {
-      if (await AppTrackingTransparency.trackingAuthorizationStatus == TrackingStatus.notDetermined) {
-        await AppTrackingTransparency.requestTrackingAuthorization();
-      }
+
     } catch (_) {
       // Prompt unavailable on this device: ads fall back to non-personalised.
     }
@@ -93,7 +90,7 @@ class _AdBannerState extends ConsumerState<AdBanner> {
     final ad = BannerAd(
       size: size,
       adUnitId: AdConfig.bannerUnit(_ios),
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
         onAdLoaded: (_) {
           if (mounted) setState(() => _loaded = true);
