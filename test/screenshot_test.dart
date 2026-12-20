@@ -35,17 +35,29 @@ Future<void> _loadFonts() async {
     al.addFont(Future.value(ByteData.sublistView(b)));
   }
   await al.load();
-  for (final (family, path) in [
-    ('FallbackZh', '/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf'),
-    (
-      'FallbackHi',
-      '/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf',
-    ),
+  // The script fallbacks live in the package, not on the runner. Reading them
+  // from /usr/share/fonts made this harness pass on images that ship
+  // DroidSansFallbackFull and fail on images that do not: the same tree was
+  // green at 03:06 and red at 16:00 on 20 December 2026 with only a
+  // paths-filter commit in between. A missing file is a hard failure that
+  // names it, never a silent default font, because a frame rendered with the
+  // wrong typeface looks right and is wrong.
+  for (final (family, file) in [
+    ('FallbackZh', 'DroidSansFallbackFull.ttf'),
+    ('FallbackHi', 'NotoSansDevanagari-Regular.ttf'),
   ]) {
-    final b = await File(path).readAsBytes();
+    final font = File('test/fonts/$file');
+    if (!font.existsSync()) {
+      fail(
+        'Screenshot harness font missing: ${font.path}. The fallback fonts are '
+        'bundled in test/fonts/ so a run does not depend on the machine; '
+        'commit the file or restore it from git history.',
+      );
+    }
     await (FontLoader(
       family,
-    )..addFont(Future.value(ByteData.sublistView(b)))).load();
+    )..addFont(Future.value(ByteData.sublistView(await font.readAsBytes()))))
+        .load();
   }
   AppTheme.fontFallback = const ['FallbackZh', 'FallbackHi'];
   final icons = await File('test/fonts/MaterialIcons-Regular.otf')

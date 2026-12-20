@@ -1,0 +1,19 @@
+Fonts bundled with the screenshot harness, so a screenshot run renders the
+same on every machine. They are not app assets; the app ships its own fonts
+from assets/fonts.
+
+DroidSansFallbackFull.ttf
+  Droid Sans Fallback, Apache License 2.0.
+  CJK fallback for the zh store screenshots (AppTheme.fontFallback
+  'FallbackZh'). From the Debian fonts-droid-fallback package.
+
+NotoSansDevanagari-Regular.ttf
+  Noto Sans Devanagari, SIL Open Font License 1.1.
+  Devanagari fallback for the hi store screenshots ('FallbackHi').
+
+InterVariable.ttf
+  Inter, SIL Open Font License 1.1. Stands in for the 'Roboto' family in
+  headless captures.
+
+MaterialIcons-Regular.otf
+  Material Icons, Apache License 2.0. Icon glyphs for headless captures.
