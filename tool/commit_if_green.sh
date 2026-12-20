@@ -12,7 +12,12 @@ if git diff --cached --quiet; then echo "REFUSED: nothing staged, so there is no
 regen=${REGEN:-/home/sandbox/dev/basics-template/tools/regen.py}
 g=0; a=0; t=0; s=0; u=0; skipped=""
 if [ -f pubspec.yaml ] && [ -d lib ]; then
-  if [ -f "$regen" ] && [ -f lib/core/course_data.dart ]; then
+  if [ -f lib/core/course_data.dart ]; then
+    if [ ! -f "$regen" ]; then
+      echo "REFUSED: the regen drift gate cannot run: no regen.py at '${regen}'." >&2
+      echo "Set REGEN to basics-template/tools/regen.py. A gate that cannot run is not a gate that passed." >&2
+      exit 1
+    fi
     python3 "$regen" --app "$PWD" --check >/tmp/cig_regen.log 2>&1; g=$?
   else
     skipped="$skipped regen"
