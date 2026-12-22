@@ -10,8 +10,8 @@ plugins {
 // (the app builds and runs fully without Firebase; see AppConfig.firebaseEnabled).
 val hasGoogleServices = file("google-services.json").exists()
 if (hasGoogleServices) {
-    apply(plugin = "com.google.gms.google-services")
-    apply(plugin = "com.google.firebase.crashlytics")
+    // apply(plugin = "com.google.gms.google-services")  // no Firebase in this app
+    // apply(plugin = "com.google.firebase.crashlytics")  // no Firebase in this app
 }
 
 // AdMob application id for the manifest placeholder. The real id arrives from
