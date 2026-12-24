@@ -19,7 +19,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Store screenshots. Run with: flutter test --tags screenshots
-/// Raw 3x captures land in /tmp/storeshots for tools/build_frames.py.
+/// Raw 3x captures land in test/captures for tools/build_frames.py.
 Future<void> _loadFonts() async {
   final inter = await File('test/fonts/InterVariable.ttf').readAsBytes();
   await (FontLoader(
@@ -159,7 +159,7 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _save(WidgetTester tester, String name) async {
-  final dir = Directory('/tmp/storeshots')..createSync(recursive: true);
+  final dir = Directory('test/captures')..createSync(recursive: true);
   RenderObject ro = tester
       .element(find.byType(RepaintBoundary).first)
       .renderObject!;

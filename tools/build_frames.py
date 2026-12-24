@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Marketing frames from the raw screenshots in /tmp/storeshots
+"""Marketing frames from the 3x captures in test/captures
 (produced by: flutter test --tags screenshots test/screenshot_test.dart).
 Outputs Play 1080x1920, App Store 1290x2796 and the Play feature graphic for every language."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
 TEAL, DEEP, GOLD, SAND = (11, 85, 99), (7, 58, 68), (242, 176, 30), (251, 246, 234)
-SHOTS = '/tmp/storeshots'
-NOTO = '/usr/share/fonts/truetype/noto/'
-FR = 'assets/fonts/Fraunces.ttf'
-DROID = '/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Everything here is in the repo: the Arabic, Devanagari and CJK faces were
+# vendored on 2026-12-24, and test/captures is where this repo's own screenshot
+# test writes its 3x captures. Before that the compositor read /tmp/storeshots
+# and /usr/share/fonts, so its frames could only be rebuilt on one machine.
+SHOTS = os.path.join(ROOT, 'test', 'captures')
+NOTO = os.path.join(ROOT, 'assets', 'fonts', 'noto') + os.sep
+FR = os.path.join(ROOT, 'assets', 'fonts', 'Fraunces.ttf')
+DROID = os.path.join(ROOT, 'assets', 'fonts', 'DroidSansFallbackFull.ttf')
 # (heading font, eyebrow font, heading size factor)
 FONTS = {
     'en': (FR, FR, 1.0),
