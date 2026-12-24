@@ -27,7 +27,7 @@ class QuizPage extends ConsumerStatefulWidget {
 }
 
 class _QuizPageState extends ConsumerState<QuizPage> {
-  late final List<QuizItem> _items;
+  List<QuizItem>? _items;
   int _i = 0;
   int? _picked;
   bool _revealed = false;
@@ -39,18 +39,26 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   @override
   void initState() {
     super.initState();
-    final c = ref.read(contentProvider).requireValue;
+    // Content can be missing when this route is built: a deep link, a
+    // notification that opens a route, or route restoration lands here before
+    // splash_page has finished loading. requireValue on a loading AsyncValue
+    // throws, so read the value if it is there and let build wait otherwise.
+    final loaded = ref.read(contentProvider).value;
+    if (loaded != null) _items = _makeItems(loaded);
+  }
+
+  /// Built once, when the content is here. The draw is shuffled, so it must not
+  /// be redone on every build.
+  List<QuizItem> _makeItems(Content c) {
     final rng = ref.read(randomProvider);
     final s = ref.read(appProvider);
     final now = ref.read(clockProvider)();
     List<Question> pool;
     switch (widget.kind) {
       case 'gate':
-        _items = QuizEngine.valuesGate(c, rng);
-        return;
+        return QuizEngine.valuesGate(c, rng);
       case 'daily':
-        _items = QuizEngine.items([QuizEngine.dailyQuestion(c, now)], rng);
-        return;
+        return QuizEngine.items([QuizEngine.dailyQuestion(c, now)], rng);
       case 'challenge':
         pool = c.challenge;
       case 'topic':
@@ -68,11 +76,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         pool = pool.take(10).toList();
     }
     pool = [...pool]..shuffle(rng);
-    _items = QuizEngine.items(pool.take(widget.kind == 'topic' ? pool.length : 15), rng);
+    return QuizEngine.items(pool.take(widget.kind == 'topic' ? pool.length : 15), rng);
   }
 
   void _check() {
-    final item = _items[_i];
+    final item = _items![_i];
     final ok = _picked == item.correctIndex;
     ref.read(appProvider.notifier).answer(item.question.id, correct: ok);
     if (ok) _right++;
@@ -80,8 +88,8 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   }
 
   void _next() {
-    final wrong = _picked != _items[_i].correctIndex;
-    final last = _i == _items.length - 1;
+    final wrong = _picked != _items![_i].correctIndex;
+    final last = _i == _items!.length - 1;
     if (widget.kind == 'daily') ref.read(appProvider.notifier).markDailyDone();
     if (_gate && (wrong || last)) {
       ref.read(appProvider.notifier).recordGateRun(perfect: !wrong && last);
@@ -102,14 +110,18 @@ class _QuizPageState extends ConsumerState<QuizPage> {
 
   void _autoRead() {
     if (ref.read(appProvider).autoRead && ref.read(unlockedProvider)) {
-      ref.read(ttsProvider).speak(_items[_i].spokenText);
+      ref.read(ttsProvider).speak(_items![_i].spokenText);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    if (_items.isEmpty) {
+    final content = ref.watch(contentProvider);
+    if (!content.hasValue) return _waiting(content.hasError);
+    _items ??= _makeItems(content.value!);
+    final items = _items!;
+    if (items.isEmpty) {
       return Scaffold(
         appBar: AppBar(),
         body: Center(child: Text(l('weak_none'))),
@@ -117,10 +129,10 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     }
     if (_over) return _result(context, l);
     final cs = Theme.of(context).colorScheme;
-    final item = _items[_i];
+    final item = items[_i];
     return Scaffold(
       appBar: AppBar(
-        title: Text(_gate ? l('values_gate') : widget.kind == 'daily' ? l('daily_q') : l('question_of', {'a': _i + 1, 'b': _items.length})),
+        title: Text(_gate ? l('values_gate') : widget.kind == 'daily' ? l('daily_q') : l('question_of', {'a': _i + 1, 'b': items.length})),
         actions: [
           IconButton(
             tooltip: l('listen'),
@@ -133,7 +145,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(6),
           child: LinearProgressIndicator(
-            value: (_i + (_revealed ? 1 : 0)) / _items.length,
+            value: (_i + (_revealed ? 1 : 0)) / items.length,
             minHeight: 6,
             backgroundColor: cs.outlineVariant,
             color: AppColors.brand(context),
@@ -161,7 +173,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               child: FilledButton(
                 onPressed: _revealed ? _next : (_picked == null ? null : _check),
                 child: Text(_revealed
-                    ? (_i == _items.length - 1 || (_gate && _picked != item.correctIndex) ? l('finish') : l('next'))
+                    ? (_i == items.length - 1 || (_gate && _picked != item.correctIndex) ? l('finish') : l('next'))
                     : l('check')),
               ),
             ),
@@ -171,9 +183,23 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     );
   }
 
+  Widget _waiting(bool failed) => Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: failed
+              ? IconButton(
+                  tooltip: 'Retry',
+                  icon: const Icon(Icons.refresh),
+                  onPressed: () => ref.invalidate(contentProvider),
+                )
+              : const CircularProgressIndicator(),
+        ),
+      );
+
   Widget _result(BuildContext context, L l) {
     final t = Theme.of(context).textTheme;
-    final perfect = _gate && _right == _items.length;
+    final items = _items!;
+    final perfect = _gate && _right == items.length;
     final good = AppColors.good(context);
     final bad = AppColors.bad(context);
     final color = _gate ? (perfect ? good : bad) : AppColors.brand(context);
@@ -195,7 +221,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               Text(
                 _gate
                     ? l(perfect ? 'gate_perfect_body' : 'gate_failed_body', {'n': _right})
-                    : '$_right / ${_items.length}',
+                    : '$_right / ${items.length}',
                 textAlign: TextAlign.center,
                 style: _gate ? t.bodyLarge : t.displaySmall,
               ),

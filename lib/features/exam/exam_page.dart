@@ -42,7 +42,11 @@ class _ExamPageState extends ConsumerState<ExamPage> {
   }
 
   void _begin() {
-    final c = ref.read(contentProvider).requireValue;
+    // Content can be missing when this route is built - a deep link, a
+    // notification or route restoration - and requireValue would throw. The
+    // start control stays on the intro until the content is here.
+    final c = ref.read(contentProvider).value;
+    if (c == null) return;
     final items = QuizEngine.mockTest(
       c,
       ref.read(randomProvider),
