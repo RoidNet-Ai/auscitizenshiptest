@@ -1,7 +1,9 @@
 name: CI (analyze, test, debug-signed build)
 
-on: workflow_dispatch
-
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
