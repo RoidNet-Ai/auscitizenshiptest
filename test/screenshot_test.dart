@@ -1,3 +1,16 @@
+// STATUS 26 Dec 2026: this capture test FAILS at head, for four of the five
+// languages, and it was missed for a day because it is gated on a dart-define,
+// not an env var: run it with
+//   flutter test --dart-define=STORE_SHOTS=true test/screenshot_test.dart
+// Setting STORE_SHOTS=1 in the environment does nothing here and reports every
+// test skipped.
+//
+// en passes. ar, hi, vi and zh fail with "Null check operator used on a null
+// value" at line 217: container.read(contentProvider).value! - the test assumes
+// the content provider has resolved, and it has not. Content.load() is language
+// independent (one questions.json, one topics.json, names per language), so this
+// is the harness reading a provider the app itself treats as nullable, not a
+// missing translation.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
