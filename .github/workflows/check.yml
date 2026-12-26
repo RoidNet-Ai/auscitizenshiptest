@@ -5,6 +5,9 @@ name: Check
 # A README edit does not trigger it; only code and dependencies do.
 
 on:
+  # A check nobody can re-run stays red after its cause is gone: the repo has
+  # no way to ask for a fresh verdict. This is the manual trigger for that.
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
