@@ -5,6 +5,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/format.dart';
 
 class ProgressPage extends ConsumerWidget {
   const ProgressPage({super.key});
@@ -79,7 +80,7 @@ class ProgressPage extends ConsumerWidget {
               child: ListTile(
                 leading: Icon(m.passed ? Icons.check_circle : Icons.cancel, color: m.passed ? AppColors.good(context) : AppColors.bad(context)),
                 title: Text('${m.correct}/${m.total}  ·  ${l('values_tag')} ${m.valuesCorrect}/${m.valuesTotal}'),
-                subtitle: Text(MaterialLocalizations.of(context).formatMediumDate(m.date)),
+                subtitle: Text(formatMaterialDate(context, m.date)),
                 trailing: Tag(l(m.passed ? 'passed' : 'not_passed'), bg: m.passed ? null : cs.surfaceContainerHigh, fg: m.passed ? null : cs.onSurface),
               ),
             ),

@@ -7,6 +7,7 @@ import '../../core/widgets/common.dart';
 import '../../core/store/app_store.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/format.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -117,7 +118,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         OutlinedButton.icon(
                           onPressed: _pickDate,
                           icon: const Icon(Icons.calendar_month),
-                          label: Text(_date == null ? l('set_test_date') : MaterialLocalizations.of(context).formatMediumDate(_date!)),
+                          label: Text(_date == null ? l('set_test_date') : formatMaterialDate(context, _date!)),
                         ),
                       ],
                     ),

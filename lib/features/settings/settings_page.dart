@@ -16,6 +16,7 @@ import '../../core/store/app_store.dart';
 import '../../core/widgets/common.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
+import '../../core/format.dart';
 final _versionProvider = FutureProvider<String>(
   (ref) async => (await PackageInfo.fromPlatform()).version,
 );
@@ -186,7 +187,7 @@ class SettingsPage extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.event),
               title: Text(l('test_date')),
-              subtitle: Text(s.testDate == null ? l('not_set') : MaterialLocalizations.of(context).formatMediumDate(s.testDate!)),
+              subtitle: Text(s.testDate == null ? l('not_set') : formatMaterialDate(context, s.testDate!)),
               trailing: s.testDate == null
                   ? null
                   : TextButton(onPressed: () => n.setTestDate(null), child: Text(l('clear'))),
