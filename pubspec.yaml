@@ -52,6 +52,18 @@ flutter:
           weight: 700
         - asset: assets/fonts/Almarai-ExtraBold.ttf
           weight: 800
+    # Subsets, not whole faces. Every character the app ships is in one of these
+    # two files, and nothing else is: 503 CJK characters out of a 4 MB fallback
+    # face and 57 Devanagari characters out of Noto Sans Devanagari, 184 KB
+    # together where the whole faces would be 4.3 MB. The inventory is fixed
+    # because the content is: assets/data/questions.json, topics.json and
+    # glossary.json plus the Dart strings are the whole of what the app draws.
+    - family: NotoSC
+      fonts:
+        - asset: assets/fonts/noto/DroidSansFallback-subset.ttf
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/noto/NotoSansDevanagari-Bold-subset.ttf
 
 flutter_launcher_icons:
   android: true

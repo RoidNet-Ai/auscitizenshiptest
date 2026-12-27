@@ -31,10 +31,18 @@ class AppColors {
 class AppTheme {
   static const String display = 'Fraunces';
 
-  /// Extra families tried for glyphs the main font lacks. Empty in the app, where the
-  /// platform supplies fallbacks; screenshot tests load Chinese and Hindi fonts here.
+  /// Extra families tried for glyphs the main font lacks.
+  ///
+  /// The app used to leave this empty and lean on the platform: Android's and
+  /// iOS's own fallbacks carried Chinese, Hindi and the Vietnamese vowels, so
+  /// nothing looked wrong on a phone. Two things were wrong with that. The app
+  /// did not ship what it drew, so a device with a trimmed system font showed
+  /// boxes; and the gate that checks every shipped character against the fonts
+  /// in the repository had nothing to read. These are subsets of the faces the
+  /// tree already carried, cut to the characters the content uses - 503 CJK and
+  /// 57 Devanagari, 184 KB together.
   @visibleForTesting
-  static List<String> fontFallback = const [];
+  static List<String> fontFallback = const ['Fraunces', 'NotoSC', 'NotoSansDevanagari'];
 
   static ThemeData build(Brightness brightness, {required String lang}) {
     final dark = brightness == Brightness.dark;
