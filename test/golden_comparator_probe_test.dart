@@ -8,8 +8,6 @@ import 'package:material_ui/material_ui.dart';
 /// not merged: the comparator below is the shape the check exists to report.
 
 class _WritesEveryFrame extends GoldenFileComparator {
-  _WritesEveryFrame(super.baseDirectory);
-
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final file = File('build/shots/${golden.pathSegments.last}');
@@ -24,7 +22,7 @@ class _WritesEveryFrame extends GoldenFileComparator {
 
 void main() {
   testWidgets('golden comparator probe', (tester) async {
-    goldenFileComparator = _WritesEveryFrame(Uri.parse('test/'));
+    goldenFileComparator = _WritesEveryFrame();
     await tester.pumpWidget(const RepaintBoundary(
       child: MaterialApp(home: Center(child: Text('probe'))),
     ));
